@@ -1,0 +1,33 @@
+path: /participer
+nav: Participer
+title: Participer à Trajeo : contributeurs et institutions
+description: Proposer votre aide à Trajeo avec un pseudonyme GitHub, ou demander pour une institution un accès au code, un audit, des données ou un partenariat.
+heading: Participer au projet
+updated: 2026-12-24
+---
+<p class="answer">Deux chemins : l’un pour une personne qui veut aider, l’autre pour une organisation qui a une demande. Une personne lit chaque message. Personne n’est ajouté automatiquement, et aucun délai n’est promis.</p>
+<ul class="ways">
+  <li><a href="#person"><strong>Je veux aider</strong><span>Avec mon pseudonyme GitHub</span></a></li>
+  <li><a href="#institution"><strong>Je représente une institution</strong><span>Code source, audit, données, partenariat</span></a></li>
+</ul>
+<h2>La suite, une fois la demande envoyée</h2>
+<ol class="line">
+  <li>Le responsable du projet la lit et vous répond, sur GitHub ou par e-mail.</li>
+  <li>S’il l’accepte, il donne l’accès lui-même, à la main, sur GitHub. Vous recevez alors une invitation de GitHub, à accepter ou non.</li>
+  <li>L’accès se limite à ce que la tâche demande. Il peut être retiré.</li>
+</ol>
+<h2 id="person">Une personne qui veut aider</h2>
+<p>Il n’y a pas que le code : relire une traduction, essayer l’application avec un lecteur d’écran ou signaler un arrêt mal placé aide aussi.</p>
+{{join person}}
+<h2 id="institution">Une institution</h2>
+<p>Transport public, commune, université, presse, association. Pour un audit de sécurité, attendez un accord écrit avant le premier test.</p>
+{{join institution}}
+<h2>Ce qui est public, ce qui ne l’est pas</h2>
+<dl class="facts">
+  <dt>Public</dt><dd>Ce site, et les données que Trajeo publie sous licence CC BY 4.0. <a href="{{link data}}">Données et API</a>.</dd>
+  <dt>Le code</dt><dd>{{#if licensed}}Il est publié sous cette licence : {{license}}. Proposer une modification est ouvert à tous ; écrire directement dans le projet demande un accès.{{/if}}{{#if unpublished}}Il n’est pas publié. Une institution peut demander à le lire.{{/if}}{{#if undecided}}Sa publication et sa licence ne sont pas encore décidées. Une institution peut demander à le lire.{{/if}}</dd>
+  <dt>Jamais public</dt><dd>Les demandes reçues, les données personnelles et les clés du service.</dd>
+  {{#if github}}<dt>GitHub</dt><dd>L’organisation GitHub du projet : <a href="{{github}}">{{github name}}</a></dd>{{/if}}
+</dl>
+<h2>Une faille de sécurité ?</h2>
+<p>N’utilisez pas ce formulaire. Écrivez à {{email}}, sans publier la faille. L’adresse figure aussi dans <a href="/.well-known/security.txt">security.txt</a>.</p>

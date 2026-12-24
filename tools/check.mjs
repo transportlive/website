@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { LANGUAGES, PAGES, readConfig, ROOT } from './build/config.mjs';
+import { daysOfSecurity, LANGUAGES, PAGES, readConfig, readResults, ROOT } from './build/config.mjs';
 
 const { config } = readConfig();
 const out = join(ROOT, 'dist', 'public');
@@ -31,13 +31,27 @@ for (const file of files) {
   expect(levels.every((level, at) => at === 0 || level <= levels[at - 1] + 1), `${name}: a heading level is skipped`);
 
   for (const address of [...all(html, /\s(?:href|src|srcset)="([^"]+)"/g)]) {
-    if (address.startsWith('/')) expect(fileOf(address), `${name}: ${address} does not exist`);
+    const [path, fragment] = address.split('#');
+    if (address.startsWith('/')) expect(fileOf(path) && (!fragment || readFileSync(fileOf(path), 'utf8').includes(` id="${fragment}"`)), `${name}: ${address} does not exist`);
     else if (address.startsWith('#')) expect(ids.includes(address.slice(1)), `${name}: ${address} does not exist`);
     else expect(/^(https:\/\/|mailto:)/.test(address), `${name}: unexpected address ${address}`);
   }
   expect(all(html, /<(?:img|source|script|link rel="(?:stylesheet|preload|icon)")[^>]*(?:src|srcset|href)="(https?:[^"]+)"/g).length === 0, `${name}: something is loaded from elsewhere`);
   if (config.appStatus === 'soon') expect(!html.includes(`href="${config.appUrl}`), `${name}: a link to the app, which is not open`);
-  if (!canonical) continue;
+  const forms = [...html.matchAll(/<form method="post" action="([^"]+)">([\s\S]*?)<\/form>/g)];
+  expect(forms.length === all(html, /<(form)\b/g).length, `${name}: a form of another kind`);
+  for (const [, action, fields] of forms) {
+    expect(action === `${config.apiUrl}/contributions`, `${name}: a form goes to ${action}`);
+    const labels = all(fields, /<label for="([^"]+)"/g);
+    for (const [field] of fields.matchAll(/<(?:input|select|textarea)\b[^>]*>/g)) {
+      expect(/type="hidden"/.test(field) || labels.includes(field.match(/ id="([^"]+)"/)?.[1]), `${name}: no label for ${field}`);
+    }
+  }
+  expect(!/<(input|select|textarea|button type="submit")\b/.test(html.replace(/<form[\s\S]*?<\/form>/g, '')), `${name}: a field outside a form`);
+  if (!canonical) {
+    expect(/<meta name="robots" content="noindex">/.test(html), `${name}: neither an address nor closed to robots`);
+    continue;
+  }
 
   const [title, description] = [all(html, /<title>([^<]+)/g)[0], all(html, /<meta name="description" content="([^"]+)"/g)[0]];
   for (const [kind, value, most] of [['title', title, 68], ['description', description, 170]]) {
@@ -68,6 +82,11 @@ for (const [address, { name, language, others }] of pages) {
 }
 const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
 assert.deepEqual(all(sitemap, /<loc>([^<]+)/g).sort(), [...pages.keys()].sort(), 'the sitemap and the pages differ');
+for (const { path } of readResults()) expect(fileOf(path) && !sitemap.includes(`${path}<`), `${path}: missing, or in the sitemap`);
+const hasForm = [...pages.values()].filter(({ name }) => readFileSync(join(out, name), 'utf8').includes('<form'));
+expect(hasForm.length === (config.contributionsOpen ? LANGUAGES.length : 0), `${hasForm.length} pages with a form`);
+const daysLeft = Math.floor(daysOfSecurity(config));
+expect(daysLeft > 30, `security.txt expires in ${daysLeft} days: check its address, then renew securityExpires in site.config.json`);
 const guide = readFileSync(join(out, 'llms.txt'), 'utf8');
 for (const address of all(guide, /\]\((https:[^)]+)\)/g)) expect(fileOf(new URL(address).pathname), `llms.txt: ${address} does not exist`);
 

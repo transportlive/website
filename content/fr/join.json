@@ -1,0 +1,21 @@
+{
+  "closed": "Le formulaire n’est pas encore ouvert. En attendant, écrivez à",
+  "closedList": {
+    "person": "Donnez votre pseudonyme GitHub, ce que vous aimeriez faire et les langues que vous parlez.",
+    "institution": "Donnez le nom de l’organisation, une personne de contact et l’objet de la demande."
+  },
+  "optional": "(facultatif)", "choose": "Choisissez",
+  "fields": { "github": "Pseudonyme GitHub", "wishes": "Ce que vous aimeriez faire", "languages": "Langues parlées", "email": "E-mail", "message": "Votre message", "organisation": "Nom de l’organisation", "sector": "Type d’organisation", "contact": "Personne de contact", "request": "Votre demande" },
+  "githubHint": "Lettres, chiffres et traits d’union simples, 39 signes au plus. Exemple : camille-42",
+  "emailHint": "Inutile si une réponse sur GitHub vous suffit.",
+  "workEmailHint": "Votre adresse professionnelle, pour la réponse.",
+  "messageHint": { "person": "Quelques lignes suffisent. 2000 signes au plus.", "institution": "Dites ce que vous cherchez et dans quel but. 2000 signes au plus." },
+  "wishes": { "code": "Écrire du code", "translation": "Traduire ou relire", "design": "Dessiner", "testing": "Tester, vérifier l’accessibilité", "data": "Travailler sur les données", "documentation": "Documenter", "other": "Autre chose" },
+  "languages": { "fr": "Français", "nl": "Néerlandais", "de": "Allemand", "en": "Anglais", "other": "Autre" },
+  "sector": { "transport": "Transport public", "municipality": "Commune ou autre autorité", "university": "Université ou école", "press": "Presse", "association": "Association", "other": "Autre" },
+  "request": { "source": "Lire le code source", "audit": "Auditer la sécurité ou l’accessibilité", "data": "Données et recherche", "partnership": "Partenariat", "other": "Autre" },
+  "leaveEmpty": "Laissez ce champ vide",
+  "notice": "Trajeo utilise ces informations seulement pour vous répondre et suivre votre demande. Elles sont effacées 12 mois après la réponse, ou 6 mois après l’envoi sans réponse. Votre adresse IP n’est pas gardée avec elles. Pour les voir, les corriger, les faire effacer ou vous opposer à leur usage, écrivez à",
+  "noticeLink": "Le détail",
+  "send": "Envoyer la demande"
+}

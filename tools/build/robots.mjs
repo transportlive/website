@@ -31,6 +31,13 @@ export function sitemap(config, pages) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
 }
 
+/** Where to write about a flaw: RFC 9116. */
+export const security = (config) => `Contact: mailto:${config.publisher.email}
+Expires: ${config.securityExpires}T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: ${config.siteUrl}/.well-known/security.txt
+`;
+
 /** Short guide for programs that read text: https://llmstxt.org */
 export function llms(config, pages, features, carriers) {
   const list = (language) => PAGES.map((id) => pages.find((page) => page.id === id && page.language === language))

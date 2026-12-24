@@ -1,5 +1,6 @@
 /** The parts that content files ask for between braces: {{table}}, {{shot name|description}}... */
 import { webpSize } from './assets.mjs';
+import { createForms } from './form.mjs';
 
 export const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -10,12 +11,17 @@ const PRESS_SHOTS = ['country-wide', 'signs', 'journey', 'station', 'train'];
 
 export function createBlocks({ config, features, carriers, texts, assets, pages }) {
   const isOpen = config.appStatus === 'open';
-  const conditions = { open: isOpen, providers: config.providersConfirmed, ...Object.fromEntries(features.map(({ id, state }) => [id, state === 'available'])) };
+  const conditions = { open: isOpen, providers: config.providersConfirmed, form: config.contributionsOpen, github: Boolean(config.githubUrl),
+    licensed: Boolean(config.codeLicense) && config.codeLicense !== 'unpublished', unpublished: config.codeLicense === 'unpublished', undecided: !config.codeLicense,
+    ...Object.fromEntries(features.map(({ id, state }) => [id, state === 'available'])) };
   const { publisher } = config;
 
   const time = (day, language) => `<time datetime="${day}">${formatDate(day, language)}</time>`;
   const todo = (field, t) => `<mark>[${t.todo} : ${t.fields[field]}]</mark>`;
   const mail = `<a href="mailto:${escape(publisher.email)}">${escape(publisher.email)}</a>`;
+
+  const linkTo = (id, language) => pages.find((page) => page.id === id && page.language === language).path;
+  const join = createForms({ config, texts, mail, privacyPath: (language) => linkTo('privacy', language) });
 
   function valueOf(field, t) {
     if (field === 'email') return mail;
@@ -80,7 +86,9 @@ export function createBlocks({ config, features, carriers, texts, assets, pages 
     const t = texts[language];
     const [name, alt] = argument.split('|');
     switch (command) {
-      case 'link': return pages.find((other) => other.id === name && other.language === language).path;
+      case 'link': return linkTo(name, language);
+      case 'join': return join(name, language);
+      case 'github': return name ? new URL(config.githubUrl).host + new URL(config.githubUrl).pathname : config.githubUrl;
       case 'hero': return `<figure class="hero">${picture('country-wide', name, { phone: 'country-phone', lazy: false })}<figcaption>${t.recorded}</figcaption></figure>`;
       case 'shot': return `<figure class="shot ${name}">${picture(name, alt)}<figcaption>${name === 'signs' || name === 'train' ? t.recorded : t.recordedShort}</figcaption></figure>`;
       case 'vehicle': return `<img src="${assets.address(`brand/${name}@2x.png`)}" width="120" height="100" alt="" loading="lazy">`;

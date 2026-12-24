@@ -1,0 +1,21 @@
+{
+  "closed": "Het formulier is nog niet open. Schrijf intussen naar",
+  "closedList": {
+    "person": "Vermeld uw GitHub-gebruikersnaam, wat u graag zou doen en welke talen u spreekt.",
+    "institution": "Vermeld de naam van de organisatie, een contactpersoon en het onderwerp van de vraag."
+  },
+  "optional": "(niet verplicht)", "choose": "Maak een keuze",
+  "fields": { "github": "GitHub-gebruikersnaam", "wishes": "Wat u graag zou doen", "languages": "Talen die u spreekt", "email": "E-mail", "message": "Uw bericht", "organisation": "Naam van de organisatie", "sector": "Soort organisatie", "contact": "Contactpersoon", "request": "Uw vraag" },
+  "githubHint": "Letters, cijfers en enkele koppeltekens, hoogstens 39 tekens. Voorbeeld: camille-42",
+  "emailHint": "Niet nodig als een antwoord op GitHub volstaat.",
+  "workEmailHint": "Uw professionele adres, voor het antwoord.",
+  "messageHint": { "person": "Enkele regels volstaan. Hoogstens 2000 tekens.", "institution": "Zeg wat u zoekt en waarvoor. Hoogstens 2000 tekens." },
+  "wishes": { "code": "Code schrijven", "translation": "Vertalen of nalezen", "design": "Ontwerpen", "testing": "Testen, toegankelijkheid nagaan", "data": "Aan de gegevens werken", "documentation": "Documentatie schrijven", "other": "Iets anders" },
+  "languages": { "fr": "Frans", "nl": "Nederlands", "de": "Duits", "en": "Engels", "other": "Andere" },
+  "sector": { "transport": "Openbaar vervoer", "municipality": "Gemeente of andere overheid", "university": "Universiteit of school", "press": "Pers", "association": "Vereniging", "other": "Andere" },
+  "request": { "source": "De broncode lezen", "audit": "Audit van veiligheid of toegankelijkheid", "data": "Gegevens en onderzoek", "partnership": "Partnerschap", "other": "Andere" },
+  "leaveEmpty": "Laat dit veld leeg",
+  "notice": "Trajeo gebruikt deze gegevens alleen om u te antwoorden en uw vraag op te volgen. Ze worden gewist 12 maanden na het antwoord, of 6 maanden na het versturen als er geen antwoord komt. Uw IP-adres wordt er niet bij bewaard. Om ze in te zien, te verbeteren, te laten wissen of om bezwaar te maken, schrijft u naar",
+  "noticeLink": "Meer hierover",
+  "send": "Vraag versturen"
+}

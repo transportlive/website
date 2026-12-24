@@ -40,6 +40,15 @@ jobs:
       # A preview: it also builds while a field is still empty.
       - run: npm run preview
       - run: npm run check
+      # The same with the form open: the image below has it, so that every check sees it.
+      - run: |
+          node -e '
+            const fs = require("node:fs");
+            const change = (path, edit) => { const value = JSON.parse(fs.readFileSync(path)); edit(value); fs.writeFileSync(path, JSON.stringify(value)); };
+            change("site.config.json", (config) => { config.contributionsOpen = true; });
+            change("content/features.json", ({ items }) => { items.find(({ id }) => id === "takePart").state = "available"; });'
+      - run: npm run preview
+      - run: npm run check
       - run: docker build --build-arg MODE=preview -t website-transport .
       - run: docker run -d --read-only --tmpfs /tmp --cap-drop ALL -p 127.0.0.1:8080:8080 website-transport
       - run: curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/healthz

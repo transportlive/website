@@ -6,6 +6,9 @@
   "appUrl": "https://trajeo.be",
   "apiUrl": "https://trajeo.be/api/v1",
   "appStatus": "soon",
+  "contributionsOpen": false,
+  "githubUrl": "https://github.com/transportlive",
+  "securityExpires": "2027-12-01",
   "robotsTraining": "refuse",
   "publisher": {
     "name": "Trajeo",

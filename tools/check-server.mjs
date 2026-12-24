@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { join } from 'node:path';
-import { ROOT } from './build/config.mjs';
+import { readConfig, ROOT } from './build/config.mjs';
 
 const [host, port] = (process.argv[2] ?? '127.0.0.1:8080').split(':');
 const SITE = 'https://transportlive.be';
@@ -18,6 +18,9 @@ const get = (name, path, headers = {}) => new Promise((resolve, reject) => {
   }).on('error', reject).end();
 });
 let count = 0;
+const { config } = readConfig();
+const withForm = config.contributionsOpen ? ['/participer', '/nl/meedoen', '/en/take-part'] : [];
+const formAction = (answer) => answer.headers['content-security-policy'].match(/form-action ([^;]+)/)[1];
 async function moves(name, path, to, headers) {
   const answer = await get(name, path, headers);
   assert.equal(`${answer.status} ${answer.to}`, `301 ${to}`, `${name}${path}`);
@@ -32,6 +35,7 @@ for (const [from, page] of spellings) {
     assert.equal(answer.status, 200, page);
     assert.equal(answer.headers['content-encoding'], 'gzip', page);
     assert.match(answer.headers['content-security-policy'], /default-src 'none'/);
+    assert.equal(formAction(answer), withForm.includes(page) ? `${config.apiUrl}/contributions 'self'` : "'none'", page);
     for (const header of ['x-content-type-options', 'referrer-policy', 'permissions-policy', 'x-frame-options']) assert.ok(answer.headers[header], header);
     assert.ok(!/\d/.test(answer.headers.server), 'the version of nginx shows');
     assert.ok(!answer.headers['set-cookie']);
@@ -48,11 +52,13 @@ for (const alias of ALIASES) {
 await moves('monbus.be:80', '/projet', `${SITE}/projet`);
 for (const name of ['example.org', 'transportlive.be.example.org', host]) assert.equal((await get(name, '/')).status, 421, name);
 assert.equal((await get('127.0.0.1', '/healthz')).status, 204);
+assert.equal((await get('transportlive.be', '/participer?next=//evil.example', { 'X-Forwarded-Host': 'evil.example' })).status, 200);
 const lost = await get('transportlive.be', '/unknown');
+assert.equal(formAction(lost), "'none'");
 assert.equal(lost.status, 404);
 assert.ok(lost.size > 1000 && lost.headers['content-security-policy'], 'the page 404 is not ours');
 for (const path of ['/.env', '/404.html', '/../etc/passwd', '/pages.map']) assert.ok([400, 404].includes((await get('transportlive.be', path)).status), path);
-for (const [path, type] of [['/robots.txt', 'text/plain'], ['/llms.txt', 'text/plain'], ['/sitemap.xml', 'xml'], ['/favicon.png', 'image/png']]) {
+for (const [path, type] of [['/robots.txt', 'text/plain'], ['/.well-known/security.txt', 'text/plain; charset=utf-8'], ['/llms.txt', 'text/plain'], ['/sitemap.xml', 'xml'], ['/favicon.png', 'image/png']]) {
   const answer = await get('transportlive.be', path);
   assert.equal(answer.status, 200, path);
   assert.ok(answer.headers['content-type'].includes(type), path);

@@ -21,7 +21,7 @@ RUN . /etc/os-release \
 USER 101
 COPY deploy/nginx.conf /etc/nginx/nginx.conf
 COPY deploy/headers.conf /etc/nginx/site/
-COPY --from=build /site/dist/pages.map /etc/nginx/site/
+COPY --from=build /site/dist/pages.map /site/dist/forms.map /etc/nginx/site/
 COPY --from=build /site/dist/public /srv/site
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]

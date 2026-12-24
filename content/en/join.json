@@ -1,0 +1,21 @@
+{
+  "closed": "The form is not open yet. In the meantime, write to",
+  "closedList": {
+    "person": "Give your GitHub username, what you would like to do and the languages you speak.",
+    "institution": "Give the name of the organisation, a contact person and the subject of the request."
+  },
+  "optional": "(optional)", "choose": "Choose",
+  "fields": { "github": "GitHub username", "wishes": "What you would like to do", "languages": "Languages you speak", "email": "E-mail", "message": "Your message", "organisation": "Name of the organisation", "sector": "Kind of organisation", "contact": "Contact person", "request": "Your request" },
+  "githubHint": "Letters, digits and single hyphens, 39 characters at most. Example: camille-42",
+  "emailHint": "Not needed if an answer on GitHub is enough.",
+  "workEmailHint": "Your work address, for the answer.",
+  "messageHint": { "person": "A few lines are enough. 2,000 characters at most.", "institution": "Say what you are looking for, and why. 2,000 characters at most." },
+  "wishes": { "code": "Write code", "translation": "Translate or proofread", "design": "Design", "testing": "Test, check accessibility", "data": "Work on the data", "documentation": "Write documentation", "other": "Something else" },
+  "languages": { "fr": "French", "nl": "Dutch", "de": "German", "en": "English", "other": "Other" },
+  "sector": { "transport": "Public transport", "municipality": "Municipality or other authority", "university": "University or school", "press": "Press", "association": "Association", "other": "Other" },
+  "request": { "source": "Read the source code", "audit": "Audit security or accessibility", "data": "Data and research", "partnership": "Partnership", "other": "Other" },
+  "leaveEmpty": "Leave this field empty",
+  "notice": "Trajeo uses this information only to answer you and follow up your request. It is deleted 12 months after the answer, or 6 months after you sent it if there is none. Your IP address is not kept with it. To see it, correct it, have it erased or object to its use, write to",
+  "noticeLink": "More about this",
+  "send": "Send the request"
+}

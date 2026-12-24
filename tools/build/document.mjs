@@ -65,8 +65,8 @@ export function createDocument({ config, texts, assets, pages, style, isProducti
       '<meta name="color-scheme" content="light dark">',
       '<meta name="theme-color" content="#15181A">',
     ];
-    if (!isProduction || !page.path) lines.push('<meta name="robots" content="noindex">');
-    if (!page.path) return lines.join('\n');
+    if (!isProduction || !page.path || page.isResult) lines.push('<meta name="robots" content="noindex">');
+    if (!page.path || page.isResult) return lines.join('\n');
     lines.push(
       `<meta name="description" content="${escape(page.description)}">`,
       `<link rel="canonical" href="${absolute(page.path)}">`,
@@ -95,7 +95,7 @@ export function createDocument({ config, texts, assets, pages, style, isProducti
   function header(page) {
     const t = texts[page.language];
     const languages = LANGUAGES.map((language) => {
-      const other = sibling(page.id, language) ?? sibling('home', language);
+      const other = sibling(page.isResult ? 'join' : page.id, language) ?? sibling('home', language);
       const { language: name, code } = texts[language];
       return `<li><a href="${other.path}" lang="${language}" hreflang="${language}"${other === page ? ' aria-current="true"' : ''}><abbr title="${name}">${code}</abbr></a></li>`;
     }).join('');

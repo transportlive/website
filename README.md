@@ -2,7 +2,7 @@
 
 Le site qui présente Trajeo, la carte en temps réel des transports en commun belges. L'application est ailleurs, sur trajeo.be. Ce dépôt contient aussi les redirections de transportlive.eu et monbus.be.
 
-Du HTML et du CSS, en français, néerlandais et anglais. Aucun script dans les pages, aucun cookie, aucune requête vers un autre site : donc aucun bandeau.
+Du HTML et du CSS, en français, néerlandais et anglais. Aucun script dans les pages, aucun cookie, aucune ressource prise ailleurs : donc aucun bandeau. Seul le formulaire de la page « Participer », quand il est ouvert, envoie quelque chose à trajeo.be.
 
 ## Démarrer
 
@@ -21,7 +21,7 @@ Le serveur ne répond qu'aux noms du site. Pour le voir dans un navigateur, ajou
 
 `check:browser` cherche Chrome, Chromium ou Brave ; sinon, donnez son chemin dans `BROWSER_PATH`.
 
-Pourquoi un script de construction : 27 pages partagent le même en-tête, le même pied, le même tableau et les mêmes liens entre langues. Écrites à la main, elles finiraient par se contredire. Le script tient dans `tools/build*`, sans dépendance.
+Pourquoi un script de construction : les pages des trois langues partagent le même en-tête, le même pied, le même tableau et les mêmes liens entre langues. Écrites à la main, elles finiraient par se contredire. Le script tient dans `tools/build*`, sans dépendance.
 
 ## Avant la mise en ligne
 
@@ -35,6 +35,9 @@ Tout se règle dans `site.config.json`. `npm run build`, la version publique, **
 | `publisher.companyNumber`, `vatNumber` | Facultatifs. Vides, la ligne n'apparaît pas |
 | `providersConfirmed` | `false` : la page vie privée dit que OVH et Infomaniak sont « à confirmer ». Passez à `true` une fois les contrats en place |
 | `repositoryUrl` | Facultatif. L'adresse publique du code |
+| `contributionsOpen` | `false` : la page « Participer » donne l'adresse e-mail. `true` : elle montre le formulaire. Voir plus bas |
+| `githubUrl` | L'organisation GitHub du projet. Vide, la ligne disparaît |
+| `securityExpires` | Date de fin de `security.txt`, dans l'année. La construction échoue une fois la date passée, et `npm run check` échoue 30 jours avant : vérifiez que contact@trajeo.be est lu, puis repoussez-la |
 | `appStatus` | `soon` = « Bientôt en ligne », sans lien. `open` = lien vers l'application |
 | `robotsTraining` | `refuse` ou `allow` : les robots qui collectent des textes pour entraîner des modèles. Ceux qui répondent à une question en citant la page sont toujours admis. Gardez le même choix que trajeo.be |
 
@@ -67,6 +70,24 @@ pyftsubset SofiaSans_400Regular.ttf --flavor=woff2 --output-file=assets/fonts/so
   --layout-features=kern,liga,mark,ccmp,tnum \
   --unicodes=U+0020-007E,U+00A0-00FF,U+0152,U+0153,U+2013,U+2014,U+2018-201E,U+2026,U+20AC,U+2190,U+2192,U+2197,U+2212,U+2248,U+2264,U+2265
 ```
+
+## Formulaire de participation
+
+La page `join` a deux formulaires HTML, sans script. Ils envoient à `apiUrl` + `/contributions` ; le serveur de l'application répond par une page de ce site, `sent.html` ou `not-sent.html`.
+
+Pour ouvrir, dans cet ordre :
+
+1. Sur le serveur : `CONTRIBUTIONS_ENABLED=true` et `PROJECT_URL=https://transportlive.be`. Désignez aussi un modérateur, ou lisez les demandes avec `bus-backend contributions list`.
+2. Ici : `contributionsOpen` à `true`, et `takePart` à `available` dans `content/features.json`.
+
+Pour fermer, faites l'inverse : le site d'abord.
+
+- La politique de sécurité n'autorise l'envoi que sur les trois pages du formulaire (`dist/forms.map`), vers cette seule adresse. `'self'` s'y ajoute parce que Chromium applique la règle à la page de réponse.
+- `Referrer-Policy` ne doit pas devenir `no-referrer` : le navigateur n'enverrait plus l'origine, et le serveur refuserait tout.
+- Les règles des champs sont dans `tools/build/form.mjs`, et dans `dto.rs` du serveur. Les adresses des pages de réponse sont aussi dans `response.rs` du serveur. Changez les deux côtés ensemble.
+- Pas de `autocomplete="off"` sur un champ : le navigateur oublierait le texte au retour en arrière.
+
+`/.well-known/security.txt` donne l'adresse où signaler une faille. Le proxy ne doit garder pour lui que `/.well-known/acme-challenge/`.
 
 ## Domaines
 

@@ -6,7 +6,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { openBrowser, wait } from './browser.mjs';
-import { readPages, ROOT } from './build/config.mjs';
+import { readConfig, readPages, readResults, ROOT } from './build/config.mjs';
 
 const address = process.argv[2] ?? '127.0.0.1:8080';
 const withShots = process.argv.includes('--shots');
@@ -46,8 +46,10 @@ function inspect() {
     lowest = Math.min(lowest, ratio);
     if (ratio < 4.5) problems.push(`contrast ${ratio.toFixed(1)}: ${walker.currentNode.textContent.trim().slice(0, 30)}`);
   }
-  for (const target of document.querySelectorAll('a, button')) {
-    const { width, height } = target.getBoundingClientRect();
+  for (const target of document.querySelectorAll('a, button, select, textarea, input:not([type=hidden])')) {
+    if (target.closest('.trap')) continue;
+    // The label of a box is part of what can be touched.
+    const { width, height } = (target.type === 'checkbox' ? target.closest('li') : target).getBoundingClientRect();
     const isInText = target.closest('p, dd, li')?.textContent.trim() !== target.textContent.trim();
     if (width && height && !isInText && (height < 24 || width < 24)) problems.push(`small target: ${target.textContent}`);
   }
@@ -56,7 +58,7 @@ function inspect() {
 }
 
 const browser = await openBrowser({ hosts: { 'transportlive.be': address } });
-const pages = [...readPages(), { id: '404', language: 'fr', path: '/unknown' }];
+const pages = [...readPages(), ...readResults(), ...readResults().filter(({ id }) => id === 'not-sent').map((page) => ({ ...page, id: 'not-sent-github', path: `${page.path}#github` })), { id: '404', language: 'fr', path: '/unknown' }];
 let failures = 0;
 let lowest = 21;
 const report = (where, problems) => problems.forEach((problem) => { failures += 1; console.error(`${where}: ${problem}`); });
@@ -85,7 +87,8 @@ try {
       }
     }
   }
-  await checkKeyboard();
+  await checkKeyboard('/');
+  if (readConfig().config.contributionsOpen) await checkKeyboard('/participer');
   await weigh();
 } finally {
   await browser.close();
@@ -94,11 +97,11 @@ console.log(`browser: ${pages.length} pages, ${VIEWS.length} widths, 2 themes; l
 process.exit(failures ? 1 : 0);
 
 /** Tab reaches every link in the order of the page, each with a visible outline; the menu opens and closes. */
-async function checkKeyboard() {
+async function checkKeyboard(path) {
   const tab = await browser.openPage({ width: 390 });
-  await tab.goto('http://transportlive.be/');
-  const current = `(() => { const e = document.activeElement; const s = getComputedStyle(e); return { text: e.textContent.trim().slice(0, 30), outline: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, order: [...document.querySelectorAll('*')].indexOf(e) }; })()`;
-  const wanted = await tab.evaluate(`[...document.querySelectorAll('a, button')].filter((e) => e.checkVisibility()).length`);
+  await tab.goto(`http://transportlive.be${path}`);
+  const current = `(() => { const e = document.activeElement; const s = getComputedStyle(e); return { text: (e.textContent.trim() || e.id).slice(0, 30), outline: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, order: [...document.querySelectorAll('*')].indexOf(e) }; })()`;
+  const wanted = await tab.evaluate(`[...document.querySelectorAll('a, button, select, textarea, input:not([type=hidden])')].filter((e) => e.checkVisibility() && e.tabIndex >= 0).length`);
   let last = -1;
   for (let step = 0; step < wanted; step += 1) {
     await tab.press('Tab', 'Tab', 9);

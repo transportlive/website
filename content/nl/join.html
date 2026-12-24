@@ -1,0 +1,33 @@
+path: /nl/meedoen
+nav: Meedoen
+title: Meedoen aan Trajeo: vrijwilligers en instellingen
+description: Bied Trajeo uw hulp aan met een GitHub-gebruikersnaam, of vraag voor een instelling toegang tot de code, een audit, gegevens of een partnerschap.
+heading: Meedoen aan het project
+updated: 2026-12-24
+---
+<p class="answer">Er zijn twee wegen: één voor wie wil helpen, één voor een organisatie met een vraag. Iemand leest elk bericht. Niemand wordt automatisch toegevoegd en er is geen termijn beloofd.</p>
+<ul class="ways">
+  <li><a href="#person"><strong>Ik wil helpen</strong><span>Met mijn GitHub-gebruikersnaam</span></a></li>
+  <li><a href="#institution"><strong>Ik vertegenwoordig een instelling</strong><span>Broncode, audit, gegevens, partnerschap</span></a></li>
+</ul>
+<h2>Wat er na het versturen gebeurt</h2>
+<ol class="line">
+  <li>De verantwoordelijke van het project leest uw vraag en antwoordt op GitHub of per e-mail.</li>
+  <li>Aanvaardt hij ze, dan geeft hij zelf toegang, met de hand, op GitHub. U krijgt dan een uitnodiging van GitHub, die u kunt aannemen of niet.</li>
+  <li>De toegang gaat niet verder dan de taak vraagt. Ze kan worden ingetrokken.</li>
+</ol>
+<h2 id="person">Iemand die wil helpen</h2>
+<p>Het gaat niet alleen om code: een vertaling nalezen, de app met een schermlezer proberen of een verkeerd geplaatste halte melden helpt ook.</p>
+{{join person}}
+<h2 id="institution">Een instelling</h2>
+<p>Openbaar vervoer, gemeente, universiteit, pers, vereniging. Wacht voor een veiligheidsaudit op een schriftelijk akkoord voor u iets test.</p>
+{{join institution}}
+<h2>Wat openbaar is en wat niet</h2>
+<dl class="facts">
+  <dt>Openbaar</dt><dd>Deze site, en de gegevens die Trajeo publiceert onder de licentie CC BY 4.0. <a href="{{link data}}">Data en API</a>.</dd>
+  <dt>De code</dt><dd>{{#if licensed}}Ze is gepubliceerd onder deze licentie: {{license}}. Iedereen mag een wijziging voorstellen; rechtstreeks in het project schrijven vraagt toegang.{{/if}}{{#if unpublished}}Ze is niet gepubliceerd. Een instelling kan vragen om ze te lezen.{{/if}}{{#if undecided}}Over de publicatie en de licentie is nog niet beslist. Een instelling kan vragen om ze te lezen.{{/if}}</dd>
+  <dt>Nooit openbaar</dt><dd>De ontvangen vragen, persoonsgegevens en de sleutels van de dienst.</dd>
+  {{#if github}}<dt>GitHub</dt><dd>De GitHub-organisatie van het project: <a href="{{github}}">{{github name}}</a></dd>{{/if}}
+</dl>
+<h2>Een veiligheidslek gevonden?</h2>
+<p>Gebruik dit formulier niet. Schrijf naar {{email}} en maak het lek niet openbaar. Het adres staat ook in <a href="/.well-known/security.txt">security.txt</a>.</p>

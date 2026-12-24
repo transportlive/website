@@ -184,6 +184,40 @@ main > .states { margin-top: 1.5rem; }
 
 .page-404 section { margin-top: 2.5rem; }
 
+/* Taking part: two ways, then two forms */
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; max-width: 46rem !important; padding: 0; list-style: none; }
+.ways li { margin: 0; }
+.ways a { display: grid; height: 100%; align-content: start; gap: .25rem; padding: .9rem 1.1rem 1rem; border: 1px solid var(--control); border-radius: 3px; background: var(--raised); color: inherit; text-decoration: none; }
+.ways strong { font: 800 1.8rem/1 var(--condensed); }
+.ways span { color: var(--ink-soft); }
+.ways a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
+form { max-width: var(--text); margin-top: 1.5rem; }
+form > * + * { margin-top: 1.5rem; }
+.field { display: grid; gap: .35rem; }
+.field label, legend { font-weight: 700; }
+.field label span, legend span { color: var(--ink-soft); font-weight: 400; }
+input, select, textarea { font: inherit; color: inherit; }
+.field input, select, textarea { width: 100%; min-height: 2.9rem; padding: .55rem .75rem; border: 1px solid var(--control); border-radius: 10px; background: var(--raised); }
+textarea { resize: vertical; }
+/* Only after the visitor has left the field or tried to send. */
+.field input:user-invalid, select:user-invalid, textarea:user-invalid { border: 2px solid var(--missing); }
+fieldset { min-width: 0; margin-inline: 0; padding: 0; border: 0; }
+legend { padding: 0; }
+.boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: .35rem; padding: 0; list-style: none; }
+.boxes li { display: flex; align-items: center; margin: 0; }
+.boxes input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--accent); }
+.boxes label { flex: 1; padding: .55rem .75rem; }
+form button { min-height: 2.9rem; padding: .6rem 1.4rem; border: 1px solid var(--control); border-radius: 10px; background: var(--sign); color: var(--sign-ink); font: 700 1.2rem/1.2 "Sofia Sans", system-ui, sans-serif; cursor: pointer; }
+form button:hover { text-decoration: underline; text-underline-offset: .18em; }
+/* Out of sight of people, for the programs that fill in everything. */
+.trap { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+/* The address of the page names the reason. Without one, they are all shown. */
+.reasons { max-width: 46rem !important; }
+.reasons li { scroll-margin-top: 100vh; }
+.reasons:has(:target) { padding: 0; list-style: none; }
+.reasons:has(:target) > :not(:target) { display: none; }
+.reasons :target { padding-left: 1rem; border-left: 4px solid var(--missing); }
+
 /* Footer */
 footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); margin-top: var(--gap); padding: 2.25rem var(--edge) 3rem; border-top: 1px solid var(--rule); background: var(--sunken); }
 footer ul { columns: 2; padding: 0; list-style: none; }
