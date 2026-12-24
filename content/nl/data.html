@@ -1,0 +1,34 @@
+path: /nl/open-data
+nav: Data en API
+title: Open data en API van het Belgische openbaar vervoer | Trajeo
+description: Stiptheid per lijn, halte en uur met licentie CC BY 4.0, een JSON-API zonder account voor vier Belgische vervoerders, en toegang voor AI-agenten.
+heading: Open data, API en AI-agenten
+updated: 2026-12-24
+---
+<p class="answer">Trajeo leeft van open data en geeft er ook terug: elke maand een bestand over stiptheid, met licentie CC BY 4.0, en een JSON-API die voor de vier vervoerders in hetzelfde formaat antwoordt, zonder account.{{#if open}}{{else}} Beide komen er bij de opening van de app.{{/if}}</p>
+{{checked}}
+<h2>Waar de gegevens vandaan komen</h2>
+<p>De dienstregelingen, realtimegegevens en storingen komen van <a href="https://data.belgianmobility.io/">data.belgianmobility.io</a>, het gemeenschappelijke platform van de vervoerders. Elke vervoerder behoudt zijn rechten op zijn gegevens. De adressen komen uit het openbare register BeSt Address.</p>
+<p>Hebt u de oorspronkelijke gegevens nodig? Haal ze daar: de licentie laat hergebruik toe.</p>
+<h2>Het maandelijkse bestand over stiptheid</h2>
+<p>Per maand, lijn, halte en uur van de dag: het aantal gemeten passages, de vertraging en het aandeel op tijd. Vakken met minder dan vijf passages worden weggelaten. Een maand verschijnt één keer, vanaf de 2e van de volgende maand.</p>
+<p>Het zijn onofficiële cijfers, berekend door Trajeo. Het eerste bestand verschijnt na de eerste maand van metingen.</p>
+<p>De geschiedenis van de posities wordt niet gepubliceerd: daarmee zou men een bestuurder kunnen volgen.</p>
+<h2>De API</h2>
+<p>Ze geeft vervoerders, lijnen, haltes, vertrekken, voertuigen, storingen, reisroutes en statistieken. Eén internetadres mag 300 vragen per minuut stellen, en minder voor zware zoekopdrachten, zoals 30 reisroutes per minuut.</p>
+<pre tabindex="0" role="region" aria-label="Voorbeeld van een aanvraag"><code>curl {{api}}/carriers</code></pre>
+<p>{{#if open}}De volledige beschrijving, in OpenAPI-formaat, staat op <a href="{{api}}/openapi.json">{{api}}/openapi.json</a>.{{else}}Dit adres antwoordt zodra de app opent, met een volledige beschrijving in OpenAPI-formaat.{{/if}}</p>
+<h2>AI-agenten</h2>
+{{#if mcp}}
+<p>Via een MCP-server stelt een AI-agent zijn vragen rechtstreeks: vertrekken, reisroutes, storingen, stiptheid. De server is alleen-lezen en vraagt een gratis token, dat u met een account aanmaakt.</p>
+{{else}}
+<p>Er is een MCP-server in voorbereiding. Daarmee zal een AI-agent zijn vragen rechtstreeks kunnen stellen: vertrekken, reisroutes, storingen, stiptheid. De server wordt alleen-lezen. Hij is nog niet beschikbaar.</p>
+{{/if}}
+<p>Een agent die deze gegevens overneemt, moet zeggen of een positie geschat is, en de vervoerder en het uur vermelden. Een korte versie van deze site, voor programma’s, staat in <a href="/llms.txt">llms.txt</a>.</p>
+<h2>Wat wij vragen</h2>
+<ul>
+  <li>Noem de oorspronkelijke vervoerder en de datum van de gegevens.</li>
+  <li>Zeg dat Trajeo ze gewijzigd heeft.</li>
+  <li>Gebruik de logo’s van de vervoerders niet: ze vallen niet onder de licentie.</li>
+  <li>Gebruik de gegevens niet om een bestuurder te volgen of te beoordelen.</li>
+</ul>

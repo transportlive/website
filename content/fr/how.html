@@ -1,0 +1,45 @@
+path: /fonctionnement
+nav: Fonctionnement
+title: Temps réel des bus et trains : ce qui est mesuré ou estimé
+description: D’où viennent les positions et les retards des bus, trams, métros et trains de Belgique dans Trajeo, ce qui est mesuré, ce qui est calculé, et les limites.
+heading: Comment la carte est faite
+updated: 2026-12-24
+---
+<p class="answer">Trajeo lit les données ouvertes de quatre transporteurs belges, les compare aux horaires et les affiche sur une carte. Les positions de LETEC et de la STIB-MIVB sont mesurées. Celles de De Lijn et de la SNCB-NMBS sont estimées, parce que ces transporteurs ne publient pas la position de leurs véhicules.</p>
+{{checked}}
+<h2>Du véhicule à votre écran</h2>
+<ol class="line">
+  <li><h3>Le transporteur publie</h3><p>Chaque transporteur met ses horaires, ses alertes et son temps réel sur la plateforme commune data.belgianmobility.io, sous licence CC BY 4.0.</p></li>
+  <li><h3>Trajeo lit</h3><p>Un seul serveur lit ces flux. Au mieux : toutes les 20 secondes pour les positions de LETEC, toutes les 30 secondes pour celles de la STIB-MIVB, toutes les 90 secondes pour les retards de De Lijn et de la SNCB-NMBS.</p></li>
+  <li><h3>Trajeo compare à l’horaire</h3><p>Quand le transporteur annonce une heure de passage, c’est elle qui est affichée. Sinon, le serveur la calcule à partir de la position et du dernier retard connu.</p></li>
+  <li><h3>La carte se met à jour</h3><p>Entre deux relevés, le véhicule glisse vers sa dernière position connue. L’image a donc jusqu’à trente secondes de retard. Une position ancienne est grisée, puis retirée après dix minutes.</p></li>
+</ol>
+<h2>Ce que chaque transporteur donne</h2>
+{{table}}
+<h2>Une position estimée, c’est quoi ?</h2>
+<div class="beside">
+<div>
+<p>Un véhicule estimé n’apparaît que si son transporteur annonce lui-même qu’il roule aujourd’hui. Trajeo calcule alors sa place entre deux arrêts, avec l’horaire et le dernier retard connu.</p>
+<p>Cette place suit l’horaire, pas une antenne. Elle peut être fausse. C’est pourquoi l’application :</p>
+<ul>
+  <li>met un « ~ » devant le numéro de la ligne ;</li>
+  <li>entoure le véhicule d’un cercle en pointillé ;</li>
+  <li>l’écrit en toutes lettres dans la fiche du véhicule ;</li>
+  <li>n’indique ni vitesse ni « à l’arrêt » ;</li>
+  <li>laisse ces positions hors de l’historique.</li>
+</ul>
+<p>Un véhicule connu seulement par l’horaire n’est jamais dessiné.</p>
+</div>
+{{shot train|Fiche d’un train S10 vers Alost, à l’heure, avec la mention « Position estimée d’après l’horaire et le retard annoncé ».}}
+</div>
+<h2>Que veut dire « à l’heure » ?</h2>
+<p>Moins d’une minute d’avance et moins de trois minutes de retard. C’est la définition de Trajeo. Les transporteurs peuvent en avoir une autre : ne comparez pas les chiffres sans vérifier.</p>
+<p>Dans les statistiques du réseau, une course compte une seule fois, au milieu de son parcours. Les chiffres sont arrondis, et rien n’est publié sous cinq courses. Quand la collecte s’est interrompue, le trou est indiqué, pas comblé.</p>
+<p>La STIB-MIVB ne publie pas de retard : elle n’entre pas dans ces statistiques.</p>
+<h2>Les limites</h2>
+<ul>
+  <li>Si un transporteur cesse de publier, ses véhicules disparaissent de la carte. Les autres restent.</li>
+  <li>Les données peuvent être fausses ou incomplètes à la source.</li>
+  <li>La marche est calculée à vol d’oiseau, multipliée par 1,3.</li>
+  <li>Pour un trajet important, vérifiez auprès du transporteur.</li>
+</ul>

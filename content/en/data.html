@@ -1,0 +1,34 @@
+path: /en/open-data
+nav: Data and API
+title: Open data and API for Belgian public transport | Trajeo
+description: Punctuality by line, stop and hour under CC BY 4.0, a JSON API without an account for four Belgian operators, and access for AI agents.
+heading: Open data, API and AI agents
+updated: 2026-12-24
+---
+<p class="answer">Trajeo lives on open data and gives some back: one punctuality file a month, under the CC BY 4.0 licence, and a JSON API that answers for the four operators in a single format, without an account.{{#if open}}{{else}} Both will come with the opening of the app.{{/if}}</p>
+{{checked}}
+<h2>Where the data comes from</h2>
+<p>Timetables, real-time data and alerts come from <a href="https://data.belgianmobility.io/">data.belgianmobility.io</a>, the shared platform of the operators. Each operator keeps its rights over its data. Addresses come from the public register BeSt Address.</p>
+<p>Do you need the original data? Take it there: the licence allows reuse.</p>
+<h2>The monthly punctuality file</h2>
+<p>For each month, line, stop and hour of the day: the number of measured passages, the delay and the share on time. Cells with fewer than five passages are left out. A month is published once, from the 2nd of the next month.</p>
+<p>These are unofficial figures, computed by Trajeo. The first file will come after the first month of measurements.</p>
+<p>The history of positions is not published: it would allow following a driver.</p>
+<h2>The API</h2>
+<p>It gives operators, lines, stops, next departures, vehicles, alerts, journeys and statistics. One internet address may send 300 requests a minute, and fewer for heavy searches, such as 30 journeys a minute.</p>
+<pre tabindex="0" role="region" aria-label="Example of a request"><code>curl {{api}}/carriers</code></pre>
+<p>{{#if open}}The full description, in the OpenAPI format, is at <a href="{{api}}/openapi.json">{{api}}/openapi.json</a>.{{else}}This address will answer when the app opens, with a full description in the OpenAPI format.{{/if}}</p>
+<h2>AI agents</h2>
+{{#if mcp}}
+<p>An MCP server lets an AI agent ask its questions directly: next departures, journeys, disruptions, punctuality. It is read-only and needs a free token, created from an account.</p>
+{{else}}
+<p>An MCP server is in preparation. It will let an AI agent ask its questions directly: next departures, journeys, disruptions, punctuality. It will be read-only. It is not available yet.</p>
+{{/if}}
+<p>An agent that repeats this data must say when a position is estimated, and name the operator and the time. A short version of this site, for programs, is in <a href="/llms.txt">llms.txt</a>.</p>
+<h2>What we ask</h2>
+<ul>
+  <li>Name the original operator and the date of the data.</li>
+  <li>Say that Trajeo modified it.</li>
+  <li>Do not use the logos of the operators: the licence does not cover them.</li>
+  <li>Do not use the data to follow or assess a driver.</li>
+</ul>

@@ -1,0 +1,16 @@
+{
+  "language": "English", "code": "EN", "locale": "en_GB",
+  "skip": "Skip to content", "menu": "Menu", "mainNav": "Main navigation", "languages": "Languages", "home": "Home", "footerNav": "All pages",
+  "independent": "Independent project, not affiliated with LETEC, STIB-MIVB, De Lijn or SNCB-NMBS, and not endorsed by them.",
+  "sources": "Data: LETEC, STIB-MIVB, De Lijn and SNCB-NMBS, open data, CC BY 4.0 licence, modified by Trajeo.",
+  "checked": "Checked on", "openApp": "Open the app", "soon": "Online soon", "appLanguage": "The app itself is in French only for now.",
+  "todo": "To be completed", "unpublished": "The code is not published.",
+  "recorded": "Screenshot of the app on data recorded in December 2026, not live. Base map: OpenFreeMap, © OpenMapTiles, © OpenStreetMap.",
+  "recordedShort": "Screenshot on data recorded in December 2026, not live.",
+  "table": { "caption": "What each operator publishes, as of", "carrier": "Operator", "area": "Network", "position": "Position", "delay": "Delay", "lines": "Lines in the timetable", "measured": "Measured", "estimated": "Estimated" },
+  "states": { "available": { "soon": "Ready for the opening", "open": "In the app" }, "closed": "Built, but closed", "preparing": "In preparation" },
+  "fields": {"name": "Project", "responsible": "Person or entity responsible", "street": "Street and number", "city": "Town", "email": "Email", "companyNumber": "Company number", "vatNumber": "VAT number", "hosting": "Hosting of the site", "mail": "Hosting of the email", "codeLicense": "Licence of the code"},
+  "shareAlt": "Trajeo: the buses, trams, metros and trains of Belgium on a single map",
+  "downloads": {"light": "light version", "dark": "dark version", "country-wide": "The map of the country", "signs": "Brussels-South: measured and estimated positions", "journey": "A journey from Namur to Bruges", "station": "Departures at a station", "train": "A train whose position is estimated"},
+  "notFound": {"title": "This page does not exist", "text": "The menu leads to all the others."}
+}

@@ -1,0 +1,34 @@
+path: /transporteurs
+nav: Transporteurs
+title: LETEC, STIB-MIVB, De Lijn, SNCB-NMBS : les réseaux couverts
+description: Les quatre transporteurs belges réunis dans Trajeo : région, moyens de transport, positions mesurées ou estimées, retards publiés, nombre de lignes.
+heading: Les transporteurs couverts
+updated: 2026-12-24
+---
+<p class="answer">Trajeo couvre quatre transporteurs : LETEC (TEC) en Wallonie, la STIB-MIVB à Bruxelles, De Lijn en Flandre et la SNCB-NMBS pour les trains de tout le pays. Trajeo ne représente aucun d’eux.</p>
+{{checked}}
+{{table}}
+<p class="note">Le nombre de lignes compte les entrées des fichiers horaires chargés le 24 décembre 2026, 3 925 au total. Ce n’est pas le nombre de numéros affichés sur les véhicules : un même numéro peut servir dans plusieurs villes.</p>
+<section class="carrier">{{vehicle bus}}<div>
+<h2>LETEC (TEC)</h2>
+<p>Bus, tram et métro de Wallonie. Les véhicules envoient leur position GPS. Le flux ne donne presque pas d’heure de passage à venir : Trajeo la calcule.</p>
+<p>Le même numéro existe dans plusieurs villes. L’application ajoute donc le parcours et la zone.</p>
+</div></section>
+<section class="carrier">{{vehicle metro}}<div>
+<h2>STIB-MIVB</h2>
+<p>Métro, tram et bus de Bruxelles. Le flux donne la distance parcourue depuis le dernier arrêt, sans numéro de véhicule. Trajeo place le véhicule sur le tracé de sa ligne.</p>
+<p>La STIB-MIVB publie des temps d’attente, mais pas de retard. L’application écrit alors « retard inconnu ».</p>
+</div></section>
+<section class="carrier">{{vehicle tram}}<div>
+<h2>De Lijn</h2>
+<p>Bus et tram de Flandre. Les retards sont publiés, pas les positions. Sur la carte, chaque véhicule de De Lijn est donc estimé et signalé comme tel.</p>
+</div></section>
+<section class="carrier">{{vehicle train}}<div>
+<h2>SNCB-NMBS</h2>
+<p>Trains de tout le pays, et bus de remplacement. Les retards et les voies sont publiés, pas les positions. Les trains sont donc estimés eux aussi.</p>
+</div></section>
+<h2>Et les tickets ?</h2>
+<p>Trajeo ne vend rien et ne reçoit aucun paiement. Chaque transporteur vend ses propres titres. L’application donne le lien vers son site ou son application.</p>
+<h2>Chercher une ligne ou un arrêt</h2>
+<p>Les lignes, les arrêts et les départs sont dans l’application, pas sur ce site.</p>
+{{app}}

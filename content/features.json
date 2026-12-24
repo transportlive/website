@@ -1,0 +1,22 @@
+{
+  "_readme": "State of each function of the app, checked on 2026-12-24. available = merged in the app and open; closed = built, but switched off on the server; preparing = not merged yet. Change `state` here and every page follows.",
+  "items": [
+    { "id": "map", "state": "available", "fr": "Carte en direct des quatre réseaux, avec filtre par transporteur et par moyen de transport", "nl": "Livekaart van de vier netten, met een filter per vervoerder en vervoermiddel", "en": "Live map of the four networks, with a filter by operator and by kind of vehicle" },
+    { "id": "departures", "state": "available", "fr": "Prochains passages à un arrêt, avec la source de chaque heure", "nl": "Volgende vertrekken aan een halte, met de bron van elk uur", "en": "Next departures at a stop, with the source of each time" },
+    { "id": "journeys", "state": "available", "fr": "Itinéraires qui combinent les transporteurs, à partir d’une adresse ou d’un arrêt", "nl": "Reisroutes die vervoerders combineren, vanaf een adres of een halte", "en": "Journeys that combine operators, from an address or a stop" },
+    { "id": "alerts", "state": "available", "fr": "Perturbations annoncées par les transporteurs", "nl": "Storingen die de vervoerders aankondigen", "en": "Disruptions announced by the operators" },
+    { "id": "statistics", "state": "available", "fr": "Statistiques de ponctualité par ligne et par réseau, dès le premier jour complet de mesures", "nl": "Statistieken over stiptheid per lijn en per net, vanaf de eerste volledige meetdag", "en": "Punctuality statistics by line and by network, from the first full day of measurements" },
+    { "id": "favourites", "state": "available", "fr": "Lignes et arrêts suivis, gardés sur votre appareil", "nl": "Gevolgde lijnen en haltes, bewaard op uw toestel", "en": "Followed lines and stops, kept on your device" },
+    { "id": "reports", "state": "available", "fr": "Signalements d’affluence par les voyageurs", "nl": "Meldingen van drukte door reizigers", "en": "Crowding reports by riders" },
+    { "id": "openData", "state": "available", "fr": "Données ouvertes sur la ponctualité, un fichier par mois terminé", "nl": "Open data over stiptheid, één bestand per afgelopen maand", "en": "Open data on punctuality, one file for each month that is over" },
+    { "id": "api", "state": "available", "fr": "API publique en lecture, sans compte", "nl": "Openbare API om te lezen, zonder account", "en": "Public read-only API, without an account" },
+    { "id": "photos", "state": "closed", "fr": "Photos de véhicules par les voyageurs : fermé tant qu’aucun modérateur n’est désigné", "nl": "Foto’s van voertuigen door reizigers: gesloten zolang er geen moderator is", "en": "Vehicle photos by riders: closed until a moderator is appointed" },
+    { "id": "notifications", "state": "closed", "fr": "Notifications de retard sur vos lignes : l’envoi n’est pas activé", "nl": "Meldingen van vertraging op uw lijnen: het versturen staat nog uit", "en": "Delay notifications for your lines: sending is not switched on" },
+    { "id": "pastFilm", "state": "closed", "fr": "Film des positions passées : fermé pour protéger les conducteurs", "nl": "Film van vroegere posities: gesloten om bestuurders te beschermen", "en": "Replay of past positions: closed to protect drivers" },
+    { "id": "detours", "state": "preparing", "fr": "Déviations repérées grâce aux positions des bus", "nl": "Omleidingen, herkend aan de posities van de bussen", "en": "Detours noticed from the positions of the buses" },
+    { "id": "traffic", "state": "preparing", "fr": "État du trafic routier vu depuis les bus, en version d’essai", "nl": "Wegverkeer gezien vanuit de bussen, als proefversie", "en": "Road traffic seen from the buses, as a trial version" },
+    { "id": "mcp", "state": "preparing", "fr": "Jetons d’accès et serveur MCP pour les agents IA", "nl": "Toegangstokens en een MCP-server voor AI-agenten", "en": "Access tokens and an MCP server for AI agents" },
+    { "id": "publicPages", "state": "preparing", "fr": "Pages lisibles sans l’application pour les lignes, les arrêts et les villes", "nl": "Pagina’s over lijnen, haltes en steden, leesbaar zonder de app", "en": "Pages on lines, stops and towns that can be read without the app" },
+    { "id": "stores", "state": "preparing", "fr": "Versions iOS et Android dans les magasins d’applications", "nl": "Versies voor iOS en Android in de appwinkels", "en": "iOS and Android versions in the app stores" }
+  ]
+}

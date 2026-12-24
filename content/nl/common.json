@@ -1,0 +1,16 @@
+{
+  "language": "Nederlands", "code": "NL", "locale": "nl_BE",
+  "skip": "Naar de inhoud", "menu": "Menu", "mainNav": "Hoofdnavigatie", "languages": "Talen", "home": "Start", "footerNav": "Alle pagina’s",
+  "independent": "Onafhankelijk project, niet verbonden met LETEC, STIB-MIVB, De Lijn of SNCB-NMBS, en niet door hen goedgekeurd.",
+  "sources": "Gegevens: LETEC, STIB-MIVB, De Lijn en SNCB-NMBS, open data, licentie CC BY 4.0, gewijzigd door Trajeo.",
+  "checked": "Gecontroleerd op", "openApp": "Open de app", "soon": "Binnenkort online", "appLanguage": "De app zelf is voorlopig alleen in het Frans.",
+  "todo": "In te vullen", "unpublished": "De code is niet gepubliceerd.",
+  "recorded": "Schermafbeelding van de app met gegevens die in december 2026 zijn opgenomen, niet live. Kaart: OpenFreeMap, © OpenMapTiles, © OpenStreetMap.",
+  "recordedShort": "Schermafbeelding met gegevens die in december 2026 zijn opgenomen, niet live.",
+  "table": { "caption": "Wat elke vervoerder publiceert, op", "carrier": "Vervoerder", "area": "Net", "position": "Positie", "delay": "Vertraging", "lines": "Lijnen in de dienstregeling", "measured": "Gemeten", "estimated": "Geschat" },
+  "states": { "available": { "soon": "Klaar voor de opening", "open": "In de app" }, "closed": "Gebouwd, maar gesloten", "preparing": "In voorbereiding" },
+  "fields": {"name": "Project", "responsible": "Verantwoordelijke persoon of entiteit", "street": "Straat en nummer", "city": "Plaats", "email": "E-mail", "companyNumber": "Ondernemingsnummer", "vatNumber": "Btw-nummer", "hosting": "Hosting van de site", "mail": "Hosting van de e-mail", "codeLicense": "Licentie van de code"},
+  "shareAlt": "Trajeo: de bussen, trams, metro’s en treinen van België op één kaart",
+  "downloads": {"light": "lichte versie", "dark": "donkere versie", "country-wide": "De kaart van het land", "signs": "Brussel-Zuid: gemeten en geschatte posities", "journey": "Een reis van Namen naar Brugge", "station": "De vertrekken in een station", "train": "Een trein met een geschatte positie"},
+  "notFound": {"title": "Deze pagina bestaat niet", "text": "Via het menu vindt u alle andere."}
+}

@@ -1,0 +1,22 @@
+{
+  "_readme": "What each operator publishes, from backend-bus/docs/architecture.md and the four real timetables loaded on 2026-12-24. `lines` counts the entries of the timetable file.",
+  "checked": "2026-12-24",
+  "items": [
+    { "name": "LETEC (TEC)", "position": "measured", "lines": 847,
+      "fr": { "area": "Wallonie", "kinds": "bus, tram, métro", "position": "GPS du véhicule", "delay": "publié" },
+      "nl": { "area": "Wallonië", "kinds": "bus, tram, metro", "position": "gps van het voertuig", "delay": "gepubliceerd" },
+      "en": { "area": "Wallonia", "kinds": "bus, tram, metro", "position": "GPS of the vehicle", "delay": "published" } },
+    { "name": "STIB-MIVB", "position": "measured", "lines": 87,
+      "fr": { "area": "Bruxelles", "kinds": "métro, tram, bus", "position": "distance depuis le dernier arrêt", "delay": "non publié, temps d’attente à la place" },
+      "nl": { "area": "Brussel", "kinds": "metro, tram, bus", "position": "afstand sinds de laatste halte", "delay": "niet gepubliceerd, wel wachttijden" },
+      "en": { "area": "Brussels", "kinds": "metro, tram, bus", "position": "distance since the last stop", "delay": "not published, waiting times instead" } },
+    { "name": "De Lijn", "position": "estimated", "lines": 2063,
+      "fr": { "area": "Flandre", "kinds": "bus, tram", "position": "calculée par Trajeo", "delay": "publié" },
+      "nl": { "area": "Vlaanderen", "kinds": "bus, tram", "position": "berekend door Trajeo", "delay": "gepubliceerd" },
+      "en": { "area": "Flanders", "kinds": "bus, tram", "position": "computed by Trajeo", "delay": "published" } },
+    { "name": "SNCB-NMBS", "position": "estimated", "lines": 928,
+      "fr": { "area": "toute la Belgique", "kinds": "train, bus de remplacement", "position": "calculée par Trajeo", "delay": "publié" },
+      "nl": { "area": "heel België", "kinds": "trein, vervangbus", "position": "berekend door Trajeo", "delay": "gepubliceerd" },
+      "en": { "area": "all of Belgium", "kinds": "train, replacement bus", "position": "computed by Trajeo", "delay": "published" } }
+  ]
+}

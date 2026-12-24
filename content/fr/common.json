@@ -1,0 +1,16 @@
+{
+  "language": "Français", "code": "FR", "locale": "fr_BE",
+  "skip": "Aller au contenu", "menu": "Menu", "mainNav": "Navigation principale", "languages": "Langues", "home": "Accueil", "footerNav": "Toutes les pages",
+  "independent": "Projet indépendant, non affilié à LETEC, à la STIB-MIVB, à De Lijn ni à la SNCB-NMBS, et non approuvé par eux.",
+  "sources": "Données : LETEC, STIB-MIVB, De Lijn et SNCB-NMBS, open data, licence CC BY 4.0, modifiées par Trajeo.",
+  "checked": "Vérifié le", "openApp": "Ouvrir l’application", "soon": "Bientôt en ligne", "appLanguage": "",
+  "todo": "À compléter", "unpublished": "Le code n’est pas publié.",
+  "recorded": "Capture de l’application sur des données enregistrées en décembre 2026, pas en direct. Fond de carte : OpenFreeMap, © OpenMapTiles, © OpenStreetMap.",
+  "recordedShort": "Capture sur des données enregistrées en décembre 2026, pas en direct.",
+  "table": { "caption": "Ce que chaque transporteur publie, au", "carrier": "Transporteur", "area": "Réseau", "position": "Position", "delay": "Retard", "lines": "Lignes dans l’horaire", "measured": "Mesurée", "estimated": "Estimée" },
+  "states": { "available": { "soon": "Prêt pour l’ouverture", "open": "Dans l’application" }, "closed": "Construit, mais fermé", "preparing": "En préparation" },
+  "fields": {"name": "Projet", "responsible": "Personne ou entité responsable", "street": "Rue et numéro", "city": "Localité", "email": "E-mail", "companyNumber": "Numéro d’entreprise", "vatNumber": "Numéro de TVA", "hosting": "Hébergeur du site", "mail": "Hébergeur des e-mails", "codeLicense": "Licence du code"},
+  "shareAlt": "Trajeo : les bus, trams, métros et trains de Belgique sur une seule carte",
+  "downloads": {"light": "version claire", "dark": "version sombre", "country-wide": "La carte du pays", "signs": "Bruxelles-Midi : positions mesurées et estimées", "journey": "Un trajet de Namur à Bruges", "station": "Les départs d’une gare", "train": "Un train dont la position est estimée"},
+  "notFound": {"title": "Cette page n’existe pas", "text": "Le menu mène à toutes les autres."}
+}

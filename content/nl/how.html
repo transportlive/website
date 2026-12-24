@@ -1,0 +1,45 @@
+path: /nl/werking
+nav: Werking
+title: Bussen en treinen in realtime: wat gemeten is en wat geschat
+description: Waar de posities en vertragingen van bussen, trams, metro’s en treinen in Trajeo vandaan komen, wat gemeten is, wat berekend wordt en waar de grenzen liggen.
+heading: Hoe de kaart gemaakt wordt
+updated: 2026-12-24
+---
+<p class="answer">Trajeo leest de open data van vier Belgische vervoerders, vergelijkt ze met de dienstregeling en toont ze op een kaart. De posities van LETEC en STIB-MIVB zijn gemeten. Die van De Lijn en SNCB-NMBS zijn geschat, omdat deze vervoerders de positie van hun voertuigen niet publiceren.</p>
+{{checked}}
+<h2>Van het voertuig naar uw scherm</h2>
+<ol class="line">
+  <li><h3>De vervoerder publiceert</h3><p>Elke vervoerder zet zijn dienstregeling, storingen en realtimegegevens op het gemeenschappelijke platform data.belgianmobility.io, met de licentie CC BY 4.0.</p></li>
+  <li><h3>Trajeo leest</h3><p>Eén server leest deze gegevens. In het beste geval om de 20 seconden voor de posities van LETEC, om de 30 seconden voor die van STIB-MIVB, en om de 90 seconden voor de vertragingen van De Lijn en SNCB-NMBS.</p></li>
+  <li><h3>Trajeo vergelijkt met de dienstregeling</h3><p>Kondigt de vervoerder een uur aan, dan toont de app dat uur. Anders berekent de server het uit de positie en de laatst bekende vertraging.</p></li>
+  <li><h3>De kaart wordt bijgewerkt</h3><p>Tussen twee metingen schuift het voertuig naar zijn laatst bekende positie. Het beeld loopt dus tot dertig seconden achter. Een oude positie wordt grijs en verdwijnt na tien minuten.</p></li>
+</ol>
+<h2>Wat elke vervoerder geeft</h2>
+{{table}}
+<h2>Wat is een geschatte positie?</h2>
+<div class="beside">
+<div>
+<p>Een geschat voertuig verschijnt alleen als de vervoerder zelf meldt dat het vandaag rijdt. Trajeo berekent dan zijn plaats tussen twee haltes, met de dienstregeling en de laatst bekende vertraging.</p>
+<p>Die plaats volgt de dienstregeling, geen antenne. Ze kan fout zijn. Daarom doet de app het volgende:</p>
+<ul>
+  <li>ze zet een “~” voor het lijnnummer;</li>
+  <li>ze tekent een stippelcirkel rond het voertuig;</li>
+  <li>ze zegt het voluit in de fiche van het voertuig;</li>
+  <li>ze toont geen snelheid en nooit “aan de halte”;</li>
+  <li>ze bewaart deze posities niet in de geschiedenis.</li>
+</ul>
+<p>Een voertuig dat alleen uit de dienstregeling bekend is, wordt nooit getekend.</p>
+</div>
+{{shot train|Fiche van een trein S10 naar Aalst, op tijd, met in het Frans de vermelding dat de positie geschat is volgens de dienstregeling en de aangekondigde vertraging.}}
+</div>
+<h2>Wat betekent “op tijd”?</h2>
+<p>Minder dan één minuut te vroeg en minder dan drie minuten te laat. Dat is de definitie van Trajeo. De vervoerders kunnen een andere gebruiken: vergelijk de cijfers niet zonder dat na te kijken.</p>
+<p>In de statistieken van het net telt een rit één keer, halverwege de route. De cijfers zijn afgerond en onder vijf ritten verschijnt er niets. Viel de meting uit, dan wordt het gat getoond en niet opgevuld.</p>
+<p>STIB-MIVB publiceert geen vertragingen en komt dus niet in deze statistieken voor.</p>
+<h2>De grenzen</h2>
+<ul>
+  <li>Stopt een vervoerder met publiceren, dan verdwijnen zijn voertuigen van de kaart. De andere blijven.</li>
+  <li>De gegevens kunnen al bij de bron fout of onvolledig zijn.</li>
+  <li>De wandelafstand is de afstand in vogelvlucht, maal 1,3.</li>
+  <li>Kijk een belangrijke reis na bij de vervoerder.</li>
+</ul>

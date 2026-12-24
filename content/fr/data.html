@@ -1,0 +1,34 @@
+path: /donnees-ouvertes
+nav: Données et API
+title: Open data et API des transports en commun belges | Trajeo
+description: Ponctualité par ligne, arrêt et heure en CC BY 4.0, API JSON sans compte pour LETEC, STIB-MIVB, De Lijn et SNCB-NMBS, et accès pour les agents IA.
+heading: Données ouvertes, API et agents IA
+updated: 2026-12-24
+---
+<p class="answer">Trajeo vit de l’open data et en rend : un fichier de ponctualité par mois, sous licence CC BY 4.0, et une API JSON qui répond pour les quatre transporteurs dans un même format, sans compte.{{#if open}}{{else}} L’un et l’autre arriveront avec l’ouverture de l’application.{{/if}}</p>
+{{checked}}
+<h2>D’où viennent les données</h2>
+<p>Les horaires, le temps réel et les alertes viennent de <a href="https://data.belgianmobility.io/">data.belgianmobility.io</a>, la plateforme commune des transporteurs. Chaque transporteur garde ses droits sur ses données. Les adresses viennent du registre public BeSt Address.</p>
+<p>Il vous faut les données d’origine ? Prenez-les là-bas : la licence permet de les réutiliser.</p>
+<h2>Le fichier mensuel de ponctualité</h2>
+<p>Pour chaque mois, ligne, arrêt et heure de la journée : le nombre de passages mesurés, le retard et la part à l’heure. Les cases de moins de cinq passages sont omises. Un mois est publié une seule fois, à partir du 2 du mois suivant.</p>
+<p>Ce sont des chiffres non officiels, calculés par Trajeo. Le premier fichier paraîtra après le premier mois de mesures.</p>
+<p>L’historique des positions n’est pas publié : il permettrait de suivre un conducteur.</p>
+<h2>L’API</h2>
+<p>Elle donne les transporteurs, les lignes, les arrêts, les prochains départs, les véhicules, les alertes, les itinéraires et les statistiques. Une adresse internet a droit à 300 demandes par minute, et à moins pour les recherches lourdes, comme 30 itinéraires par minute.</p>
+<pre tabindex="0" role="region" aria-label="Exemple de requête"><code>curl {{api}}/carriers</code></pre>
+<p>{{#if open}}La description complète, au format OpenAPI, est à l’adresse <a href="{{api}}/openapi.json">{{api}}/openapi.json</a>.{{else}}L’adresse répondra à l’ouverture de l’application, avec une description complète au format OpenAPI.{{/if}}</p>
+<h2>Les agents IA</h2>
+{{#if mcp}}
+<p>Un serveur MCP permet à un agent IA de poser ses questions directement : prochains départs, itinéraires, perturbations, ponctualité. Il est en lecture seule et demande un jeton gratuit, créé depuis un compte.</p>
+{{else}}
+<p>Un serveur MCP est en préparation. Il permettra à un agent IA de poser ses questions directement : prochains départs, itinéraires, perturbations, ponctualité. Il sera en lecture seule. Il n’est pas encore disponible.</p>
+{{/if}}
+<p>Un agent qui reprend ces données doit dire si une position est estimée, et donner le transporteur et l’heure. Une version courte de ce site, pour les programmes, est dans <a href="/llms.txt">llms.txt</a>.</p>
+<h2>Ce que nous demandons</h2>
+<ul>
+  <li>Nommez le transporteur d’origine et la date des données.</li>
+  <li>Dites que Trajeo les a modifiées.</li>
+  <li>N’utilisez pas les logos des transporteurs : la licence ne les couvre pas.</li>
+  <li>N’utilisez pas les données pour suivre ou évaluer un conducteur.</li>
+</ul>

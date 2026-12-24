@@ -1,0 +1,25 @@
+path: /projet
+nav: Le projet
+title: Le projet Trajeo : qui, pourquoi et la suite
+description: Trajeo est un projet belge indépendant qui réunit bus, tram, métro et train sur une carte. Ses raisons, ses règles, ce qui est prêt et ce qui est en préparation.
+heading: Le projet
+updated: 2026-12-24
+type: AboutPage
+---
+<p class="answer">Trajeo est un projet indépendant, basé à Mons. Il part d’un constat : en Belgique, un trajet passe souvent par plusieurs transporteurs, et chacun a sa propre application. Leurs données sont ouvertes ; Trajeo les réunit.</p>
+{{checked}}
+<h2>Qui</h2>
+<p>Responsable du projet : {{publisher responsible}}. Trajeo n’est affilié à aucun transporteur et n’est approuvé par aucun d’eux. Il n’affiche ni leurs logos ni de publicité.</p>
+<h2>Trois règles</h2>
+<h3>Dire d’où vient chaque chiffre</h3>
+<p>Une heure est annoncée par le transporteur, calculée par Trajeo ou seulement prévue à l’horaire. L’application l’écrit. Un trou dans les mesures reste un trou.</p>
+<h3>Ne pas suivre les gens</h3>
+<p>Ni les voyageurs, ni les conducteurs. Certaines fonctions restent fermées pour cette raison. <a href="{{link privacy}}">La vie privée en clair</a>.</p>
+<h3>Rendre ce qui est emprunté</h3>
+<p>Le service repose sur l’open data. Les chiffres qu’il en tire sont ouverts à leur tour. <a href="{{link data}}">Données et API</a>.</p>
+<h2>Feuille de route</h2>
+<p>Trois listes, sans date : rien n’est promis pour un jour précis.</p>
+<div class="states">{{features available}}{{features closed}}{{features preparing}}</div>
+<h2>Sous le capot</h2>
+<p>Un serveur écrit en Rust réunit les quatre horaires, soit 594 766 courses au 24 décembre 2026, et répond aux demandes. L’application est écrite avec Expo et React Native. La carte est dessinée par MapLibre sur un fond OpenFreeMap, tiré d’OpenStreetMap.</p>
+<p>Licence du code : {{license}}</p>
