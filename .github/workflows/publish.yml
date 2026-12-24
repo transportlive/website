@@ -1,0 +1,115 @@
+name: Publish
+# Publishes the public image on Docker Hub, from main or from a version tag
+# (v1.2.3), and only after every check has passed. The build stops while a
+# required field of site.config.json is empty: nothing is published until then.
+#
+# To set once in the settings of the repository:
+#   environment `docker-hub`, limited to the branch main and the tags v*
+#   variable    DOCKERHUB_IMAGE     for example  account/website-transport
+#   variable    DOCKERHUB_USERNAME
+#   secret      DOCKERHUB_TOKEN     access token of Docker Hub, read and write
+on:
+  push:
+    branches: [main]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: checks
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          # A real ARM machine: under emulation the build is very slow.
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    environment: docker-hub
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      # Pushed without a name: nobody gets it before both halves are ready.
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/${{ matrix.arch }}
+          outputs: type=image,name=${{ vars.DOCKERHUB_IMAGE }},push-by-digest=true,name-canonical=true,push=true
+          # `min`: `max` would publish the settings of the build.
+          provenance: mode=min
+          sbom: true
+      - run: mkdir digests && touch "digests/${DIGEST#sha256:}"
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: digest-${{ matrix.arch }}
+          path: digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: docker-hub
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: digest-*
+          merge-multiple: true
+          path: digests
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      # main -> `edge` and the commit; v1.2.3 -> `1.2.3` and `1.2`. No `latest`: a
+      # server must say which version it runs.
+      - id: names
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ vars.DOCKERHUB_IMAGE }}
+          flavor: latest=false
+          tags: |
+            type=edge,branch=main
+            type=sha,enable=${{ github.ref == 'refs/heads/main' }}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+      - name: Join the two halves under their public names
+        working-directory: digests
+        run: |
+          names=()
+          while read -r name; do names+=(-t "$name"); done <<< "$TAGS"
+          halves=()
+          for digest in *; do halves+=("$IMAGE@sha256:$digest"); done
+          test "${#halves[@]}" -eq 2
+          docker buildx imagetools create "${names[@]}" "${halves[@]}"
+        env:
+          TAGS: ${{ steps.names.outputs.tags }}
+          IMAGE: ${{ vars.DOCKERHUB_IMAGE }}
+      - name: Start what has just been published
+        run: |
+          name=$(head -n 1 <<< "$TAGS")
+          docker run -d --name site --read-only --tmpfs /tmp --cap-drop ALL -p 127.0.0.1:8080:8080 "$name"
+          curl -fsS --retry 10 --retry-delay 1 --retry-all-errors -H 'Host: transportlive.be' http://127.0.0.1:8080/ | grep -q 'rel="canonical"'
+        env:
+          TAGS: ${{ steps.names.outputs.tags }}

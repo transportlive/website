@@ -1,0 +1,58 @@
+name: Merge
+# Merges a pull request into main once CI has passed AND a maintainer has put the
+# label `merge` on it. The label is the approval: without it nothing is merged.
+on:
+  pull_request:
+    types: [labeled]
+    branches: [main]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    # Never for a fork: its branch is written by someone else.
+    if: >-
+      (github.event_name == 'pull_request' && github.event.label.name == 'merge'
+        && github.event.pull_request.head.repo.full_name == github.repository)
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request'
+        && github.event.workflow_run.conclusion == 'success'
+        && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      # A merge made by a workflow does not start other workflows by itself.
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HEAD: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+    steps:
+      # No checkout: no code of the branch runs with these rights.
+      - name: Merge the pull request if it is approved and green
+        run: |
+          number=$(gh pr list --base main --state open --label merge --limit 100 \
+            --json number,headRefOid,isDraft,isCrossRepository \
+            --jq "map(select(.headRefOid == \"$HEAD\" and (.isDraft or .isCrossRepository | not)))[0].number // empty")
+          if [ -z "$number" ]; then
+            echo "No approved pull request for this commit."
+            exit 0
+          fi
+          green=$(gh api "repos/$GH_REPO/commits/$HEAD/check-runs?check_name=CI%20passed&filter=latest" \
+            --jq '[.check_runs[].conclusion] | length > 0 and all(. == "success")')
+          if [ "$green" != "true" ]; then
+            echo "CI has not passed yet: this workflow runs again when it does."
+            exit 0
+          fi
+          # Refused by GitHub if the branch moved in the meantime.
+          gh pr merge "$number" --squash --delete-branch --match-head-commit "$HEAD"
+          gh workflow run publish.yml --ref main
