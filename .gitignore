@@ -1,0 +1,13 @@
+dist/
+node_modules/
+report/
+
+# Secrets and local configuration
+.env
+.env.*
+*.key
+*.pem
+*.p12
+
+*.log
+.DS_Store

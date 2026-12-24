@@ -1,0 +1,24 @@
+{
+  "_readme": "The only place for what the owner decides. `npm run build` fails while a required field is empty. README.md explains each one.",
+  "appName": "Trajeo",
+  "siteName": "Transport Live",
+  "siteUrl": "https://transportlive.be",
+  "appUrl": "https://trajeo.be",
+  "apiUrl": "https://trajeo.be/api/v1",
+  "appStatus": "soon",
+  "robotsTraining": "refuse",
+  "publisher": {
+    "name": "Trajeo",
+    "responsible": "",
+    "street": "",
+    "city": "7000 Mons, Hainaut, Belgique",
+    "email": "contact@trajeo.be",
+    "companyNumber": "",
+    "vatNumber": "",
+    "hosting": "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France",
+    "mail": "Infomaniak Network SA, rue Eugène Marziano 25, 1227 Les Acacias (Genève), Suisse"
+  },
+  "codeLicense": "",
+  "repositoryUrl": "",
+  "providersConfirmed": false
+}

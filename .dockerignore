@@ -1,0 +1,11 @@
+# Nothing goes to the build but what the Dockerfile copies.
+*
+!package.json
+!site.config.json
+!tools/build.mjs
+!tools/build
+!content
+!assets
+!deploy
+**/.env*
+**/.DS_Store
