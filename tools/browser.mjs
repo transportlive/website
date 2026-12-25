@@ -36,17 +36,24 @@ export async function openBrowser({ hosts = {} } = {}) {
   const rules = Object.entries(hosts).map(([name, address]) => `MAP ${name}:80 ${address}`);
   const args = [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run',
+    // Google Chrome tries https first, which leaves for the real site: only port 80 is sent to `hosts`.
+    '--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable',
     '--disable-extensions', '--disable-background-networking', '--disable-component-update', '--hide-scrollbars',
     ...(rules.length ? [`--host-resolver-rules=${rules.join(',')}`] : []),
     ...(process.env.CI ? ['--no-sandbox'] : []),
     'about:blank',
   ];
   const child = spawn(path, args, { stdio: 'ignore' });
+  let ending = null;
+  child.once('exit', (code, signal) => { ending = `the browser stopped: ${signal ?? `code ${code}`}`; });
   const portFile = join(profile, 'DevToolsActivePort');
-  const [port, address] = await until(() => existsSync(portFile) && readFileSync(portFile, 'utf8').trim().split('\n').length === 2
-    && readFileSync(portFile, 'utf8').trim().split('\n'), 'start of the browser');
+  const [port, address] = await until(() => {
+    if (ending) throw new Error(ending);
+    return existsSync(portFile) && readFileSync(portFile, 'utf8').trim().split('\n').length === 2
+      && readFileSync(portFile, 'utf8').trim().split('\n');
+  }, 'start of the browser');
   const socket = new WebSocket(`ws://127.0.0.1:${port}${address}`);
-  await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+  await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = () => reject(new Error('no connection to the browser')); });
 
   let last = 0;
   const waiting = new Map();
@@ -60,7 +67,13 @@ export async function openBrowser({ hosts = {} } = {}) {
       else resolve(message.result);
     } else listeners.get(message.sessionId)?.(message.method, message.params);
   };
+  // Without this, a command sent to a browser that is gone would wait for ever.
+  socket.onclose = () => {
+    for (const { reject } of waiting.values()) reject(new Error(ending ?? 'the connection to the browser was closed'));
+    waiting.clear();
+  };
   const send = (method, params = {}, sessionId = undefined) => new Promise((resolve, reject) => {
+    if (socket.readyState !== WebSocket.OPEN) throw new Error(ending ?? 'the browser is closed');
     last += 1;
     waiting.set(last, { resolve, reject });
     socket.send(JSON.stringify({ id: last, method, params, sessionId }));
@@ -72,23 +85,24 @@ export async function openBrowser({ hosts = {} } = {}) {
     const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const command = (method, params) => send(method, params, sessionId);
-    const page = { requests: [], problems: [], loaded: false, command };
+    const page = { requests: [], problems: [], loaded: new Set(), command };
     listeners.set(sessionId, (method, params) => {
       if (method === 'Network.requestWillBeSent') page.requests.push(params.request.url);
-      if (method === 'Page.loadEventFired') page.loaded = true;
+      if (method === 'Page.lifecycleEvent' && params.name === 'load') page.loaded.add(params.loaderId);
       if (method === 'Runtime.exceptionThrown') page.problems.push(params.exceptionDetails.text);
       if (method === 'Log.entryAdded' && params.entry.level === 'error') page.problems.push(`${params.entry.text} ${params.entry.url ?? ''}`);
       if (method === 'Runtime.consoleAPICalled' && params.type === 'error') page.problems.push('console.error');
     });
     for (const domain of ['Page', 'Network', 'Runtime', 'Log']) await command(`${domain}.enable`);
+    await command('Page.setLifecycleEventsEnabled', { enabled: true });
     page.resize = (size) => command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile, ...size });
     await page.resize({});
     await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }] });
     page.goto = async (url) => {
-      page.loaded = false;
-      const { errorText } = await command('Page.navigate', { url });
+      const { errorText, loaderId } = await command('Page.navigate', { url });
       if (errorText) throw new Error(`${url}: ${errorText}`);
-      await until(() => page.loaded, `load of ${url}`, 30_000);
+      // The load of this page, not that of the empty page before it, which may end later.
+      await until(() => page.loaded.has(loaderId), `load of ${url}`, 30_000);
     };
     page.evaluate = async (expression) => {
       const { result, exceptionDetails } = await command('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
@@ -108,7 +122,7 @@ export async function openBrowser({ hosts = {} } = {}) {
   }
 
   async function close() {
-    const ended = new Promise((resolve) => { child.once('exit', resolve); });
+    const ended = ending ? null : new Promise((resolve) => { child.once('exit', resolve); });
     await send('Browser.close').catch(() => {});
     await ended;
     rmSync(profile, { recursive: true, force: true, maxRetries: 5 });

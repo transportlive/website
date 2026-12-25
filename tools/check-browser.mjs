@@ -57,11 +57,17 @@ function inspect() {
   return { problems, lowest };
 }
 
+/** On GitHub, also shown on the page of the run, where no log has to be opened. It keeps ten of them for a step. */
+const announce = (text) => {
+  if (process.env.GITHUB_ACTIONS) console.log(`::error title=check:browser::${text.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')}`);
+};
+process.on('uncaughtExceptionMonitor', (error) => announce(String(error?.stack ?? error)));
+
 const browser = await openBrowser({ hosts: { 'transportlive.be': address } });
 const pages = [...readPages(), ...readResults(), ...readResults().filter(({ id }) => id === 'not-sent').map((page) => ({ ...page, id: 'not-sent-github', path: `${page.path}#github` })), { id: '404', language: 'fr', path: '/unknown' }];
 let failures = 0;
 let lowest = 21;
-const report = (where, problems) => problems.forEach((problem) => { failures += 1; console.error(`${where}: ${problem}`); });
+const report = (where, problems) => problems.forEach((problem) => { failures += 1; console.error(`${where}: ${problem}`); if (failures <= 8) announce(`${where}: ${problem}`); });
 
 try {
   for (const page of pages) {
