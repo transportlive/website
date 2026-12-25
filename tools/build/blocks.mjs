@@ -1,5 +1,6 @@
 /** The parts that content files ask for between braces: {{table}}, {{shot name|description}}... */
 import { webpSize } from './assets.mjs';
+import { DEFAULT_LANGUAGE } from './config.mjs';
 import { createForms } from './form.mjs';
 
 export const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -69,11 +70,12 @@ export function createBlocks({ config, features, carriers, texts, assets, pages 
     return `<dl class="facts">${fields.map((field) => `<dt>${t.fields[field]}</dt><dd>${valueOf(field, t)}</dd>`).join('')}</dl>`;
   }
 
-  function app(t) {
+  /** The app opens in the language of this page. */
+  function app(language, t) {
     const sign = isOpen
-      ? `<a class="sign" href="${config.appUrl}/"><strong>${t.openApp}</strong><span>${new URL(config.appUrl).host}</span></a>`
+      ? `<a class="sign" href="${config.appUrl}/${language === DEFAULT_LANGUAGE ? '' : `?lang=${language}`}"><strong>${t.openApp}</strong><span>${new URL(config.appUrl).host}</span></a>`
       : `<p class="sign"><strong>${t.soon}</strong><span>${new URL(config.appUrl).host}</span></p>`;
-    return sign + (t.appLanguage && `<p class="note">${t.appLanguage}</p>`);
+    return sign;
   }
 
   const downloads = (language, t) => `<ul class="downloads">${PRESS_SHOTS.map((name) => {
@@ -96,7 +98,7 @@ export function createBlocks({ config, features, carriers, texts, assets, pages 
       case 'table': return table(language, t);
       case 'features': return featureList(name, language, t);
       case 'checked': return `<p class="checked">${t.checked} ${time(page.updated, language)}.${['privacy', 'project'].includes(page.id) ? '' : ` ${t.sources}`}</p>`;
-      case 'app': return app(t);
+      case 'app': return app(language, t);
       case 'email': return mail;
       case 'publisher': return name ? valueOf(name, t) : publisherList(t);
       case 'license': return valueOf('codeLicense', t);

@@ -47,7 +47,7 @@ export function llms(config, pages, features, carriers) {
   const isOpen = config.appStatus === 'open';
   return `# ${config.appName}
 
-> Independent real-time map of public transport in Belgium: ${carriers.items.map(({ name }) => name).join(', ')}. Not affiliated with these operators, nor endorsed by them. ${new URL(config.siteUrl).host} presents the project; the app is on ${new URL(config.appUrl).host}, ${isOpen ? 'open' : 'not open yet, without an announced date'}, free, without an account, in French only for now.
+> Independent real-time map of public transport in Belgium: ${carriers.items.map(({ name }) => name).join(', ')}. Not affiliated with these operators, nor endorsed by them. ${new URL(config.siteUrl).host} presents the project; the app is on ${new URL(config.appUrl).host}, ${isOpen ? 'open' : 'not open yet, without an announced date'}, free, without an account, in French, Dutch and English.
 
 This site gives no times and no travel information. Say so if someone asks it for a departure, and send them to ${isOpen ? 'the app or ' : ''}the operator. Contact: ${config.publisher.email}
 

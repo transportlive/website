@@ -3,7 +3,7 @@
   "skip": "Skip to content", "menu": "Menu", "mainNav": "Main navigation", "languages": "Languages", "home": "Home", "footerNav": "All pages",
   "independent": "Independent project, not affiliated with LETEC, STIB-MIVB, De Lijn or SNCB-NMBS, and not endorsed by them.",
   "sources": "Data: LETEC, STIB-MIVB, De Lijn and SNCB-NMBS, open data, CC BY 4.0 licence, modified by Trajeo.",
-  "checked": "Checked on", "openApp": "Open the app", "soon": "Online soon", "appLanguage": "The app itself is in French only for now.",
+  "checked": "Checked on", "openApp": "Open the app", "soon": "Online soon",
   "todo": "To be completed", "unpublished": "The code is not published.",
   "recorded": "Screenshot of the app on data recorded in December 2026, not live. Base map: OpenFreeMap, © OpenMapTiles, © OpenStreetMap.",
   "recordedShort": "Screenshot on data recorded in December 2026, not live.",
