@@ -18,6 +18,7 @@
     { "id": "mcp", "state": "available", "fr": "Jetons d’accès et serveur MCP pour les agents IA", "nl": "Toegangstokens en een MCP-server voor AI-agenten", "en": "Access tokens and an MCP server for AI agents" },
     { "id": "publicPages", "state": "available", "fr": "Pages lisibles sans l’application pour les lignes, les arrêts et les villes", "nl": "Pagina’s over lijnen, haltes en steden, leesbaar zonder de app", "en": "Pages on lines, stops and towns that can be read without the app" },
     { "id": "takePart", "state": "preparing", "fr": "Formulaire pour participer au projet, sur ce site", "nl": "Formulier om aan het project mee te doen, op deze site", "en": "Form to take part in the project, on this site" },
+    { "id": "screens", "state": "preparing", "fr": "Écrans de prochains départs pour les commerces, et tableaux pour les administrations", "nl": "Schermen met de volgende vertrekken voor winkels, en borden voor overheden", "en": "Screens with the next departures for shops, and boards for public bodies" },
     { "id": "stores", "state": "preparing", "fr": "Versions iOS et Android dans les magasins d’applications", "nl": "Versies voor iOS en Android in de appwinkels", "en": "iOS and Android versions in the app stores" }
   ]
 }
