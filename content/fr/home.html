@@ -1,50 +1,52 @@
 path: /
 nav: Accueil
-title: Trajeo : bus, trams, métros et trains de Belgique sur une carte
-description: Trajeo réunit LETEC, STIB-MIVB, De Lijn et SNCB-NMBS sur une carte en temps réel. Un projet belge indépendant, fondé sur l’open data, gratuit et sans compte.
-heading: Bus, trams, métros et trains de Belgique sur une seule carte
+title: Trajeo — tous les transports belges, un seul voyage
+description: Bus, trams, métros et trains de Belgique réunis sur une carte en temps réel. Trajeo est gratuit, indépendant et sans compte.
+heading: Tous les transports. Un seul voyage.
 updated: 2026-12-25
 ---
-{{hero Carte de la Belgique dans l’application : des centaines de points et de losanges colorés, un par véhicule, surtout autour de Bruxelles, Anvers, Gand, Liège et Charleroi.}}
-<section class="intro">
+<section class="intro hero-intro">
   <div class="lead">
-    <p>Trajeo est une carte des transports en commun belges en temps réel. Elle réunit quatre transporteurs : LETEC (TEC), la STIB-MIVB, De Lijn et la SNCB-NMBS. Elle montre où sont les véhicules, leur retard quand il est connu, et les trajets qui passent d’un réseau à l’autre.</p>
-    <p>C’est gratuit et sans compte. Ce site présente le projet ; l’application est sur trajeo.be.</p>
+    <p>La Belgique bouge mieux quand ses réseaux se parlent.</p>
+    <p>Trajeo réunit bus, trams, métros et trains sur une seule carte. Voyez les véhicules, imaginez la suite et passez d’un réseau à l’autre sans perdre le fil.</p>
+    <div class="hero-actions">{{app}}<a class="text-link" href="{{link how}}">Découvrir comment ça marche <span aria-hidden="true">↗</span></a></div>
+    <div class="trust-row"><span>Gratuit</span><span>Sans compte</span><span>Projet belge indépendant</span></div>
   </div>
-  <div class="status">{{mascot}}{{app}}</div>
+  {{hero Carte de la Belgique dans l’application : des centaines de points et de losanges colorés, un par véhicule, surtout autour de Bruxelles, Anvers, Gand, Liège et Charleroi.}}
 </section>
-<section class="exhibit">
+<section class="intro story-section">
   <div class="text">
-    <h2>Mesuré ou estimé, la carte le dit</h2>
-    <p>Tous les transporteurs ne publient pas la même chose. Autour de Bruxelles-Midi, les deux cas se côtoient.</p>
-    <dl class="legend">
-      <dt><b class="tag">96</b></dt>
-      <dd><strong>Position mesurée.</strong> Le transporteur l’a publiée.</dd>
-      <dt><b class="tag estimated">~S10</b></dt>
-      <dd><strong>Position estimée.</strong> Trajeo la calcule avec l’horaire et le retard annoncé. Le signe « ~ » et le cercle en pointillé la distinguent.</dd>
-    </dl>
-    <p class="more"><a href="{{link how}}">Comment la carte est faite</a></p>
+    <p class="eyebrow">UNE CARTE QUI RELIE</p>
+    <h2>Le voyage ne s’arrête pas à un réseau.</h2>
+    <p>De Namur à Bruges, un trajet peut combiner train, bus et métro. Trajeo cherche dans les horaires des quatre transporteurs à la fois et trie les propositions par heure d’arrivée.</p>
+    <p class="more"><a href="{{link how}}">Voir comment la carte est faite <span aria-hidden="true">→</span></a></p>
+  </div>
+  {{shot journey|Écran Trajet : de Namur à Bruges, deux propositions. La seconde combine un train SNCB, le bus 80 et le métro 2 de la STIB, puis un train SNCB.}}
+</section>
+<section class="network-section">
+  <div class="section-heading"><div><p class="eyebrow">QUATRE RÉSEAUX, UNE VUE D’ENSEMBLE</p><h2>La Belgique en mouvement.</h2></div><p>Les données ouvertes de LETEC, STIB-MIVB, De Lijn et SNCB-NMBS, réunies au même endroit.</p></div>
+  <div class="network-grid">
+    <article class="network-card"><span class="network-symbol">B</span><h3>Bus</h3><p>Du quartier à la ville voisine.</p></article>
+    <article class="network-card"><span class="network-symbol tram">T</span><h3>Tram & métro</h3><p>Les connexions au cœur des villes.</p></article>
+    <article class="network-card"><span class="network-symbol train">↗</span><h3>Train</h3><p>Les grandes distances, dans le même voyage.</p></article>
+  </div>
+  {{table}}
+  <p class="more"><a href="{{link carriers}}">Explorer les données par transporteur <span aria-hidden="true">→</span></a></p>
+</section>
+<section class="exhibit clarity-section">
+  <div class="text">
+    <p class="eyebrow">LA CLARTÉ AVANT TOUT</p><h2>Mesuré ou estimé, la carte le dit.</h2>
+    <p>Tous les transporteurs ne publient pas les mêmes informations. Trajeo distingue ce qu’ils mesurent de ce qu’il estime à partir des horaires et des retards annoncés.</p>
+    <dl class="legend"><dt><b class="tag">96</b></dt><dd><strong>Position mesurée.</strong> Le transporteur l’a publiée.</dd><dt><b class="tag estimated">~S10</b></dt><dd><strong>Position estimée.</strong> Calculée à partir de l’horaire et du retard annoncé.</dd></dl>
   </div>
   {{shot signs|Plan de la gare de Bruxelles-Midi : bus et trams avec leur numéro, et trois trains entourés d’un cercle en pointillé, marqués ~S10 et ~S1.}}
 </section>
-<section>
-  <h2>Quatre transporteurs, quatre façons de publier</h2>
-  {{table}}
-  <p class="more"><a href="{{link carriers}}">Les transporteurs en détail</a></p>
+<section class="community-section">
+  <div class="community-copy"><p class="eyebrow">UN PROJET OUVERT SUR LA COMMUNAUTÉ</p><h2>La suite du voyage, on la construit ensemble.</h2><p>Trajeo est un projet indépendant basé à Mons. Il grandit avec les retours, les idées et les contributions de celles et ceux qui utilisent les transports belges.</p><div class="community-links"><a class="community-button" href="{{link join}}">Prendre part au projet <span aria-hidden="true">→</span></a><a href="{{link project}}">Lire notre histoire</a></div></div>
+  <div class="community-art" aria-hidden="true"><span class="route route-one"></span><span class="route route-two"></span><span class="route-dot dot-one"></span><span class="route-dot dot-two"></span><span class="route-dot dot-three"></span><span class="community-mark">T</span></div>
 </section>
-<section class="phones">
-  <div class="text">
-    <h2>Un trajet ne s’arrête pas à la frontière d’un réseau</h2>
-    <p>De Namur à Bruges, on peut prendre un train, puis un bus et un métro bruxellois, puis un autre train. Trajeo cherche dans les quatre horaires à la fois.</p>
-    <p>Les résultats sont triés par heure d’arrivée. Aucun classement n’est payant.</p>
-    <p>Trajeo ne vend pas de titre de transport. L’application renvoie vers la vente de chaque transporteur.</p>
-  </div>
-  {{shot journey|Écran Trajet : de Namur à Bruges, deux propositions. La seconde combine un train SNCB, le bus 80 et le métro 2 de la STIB, puis un train SNCB.}}
-  {{shot station|Fiche de la gare de Bruxelles-Midi : lignes et prochains passages, dont un train supprimé et un train en retard de 23 minutes.}}
+<section class="team-section">
+  <div class="section-heading"><div><p class="eyebrow">DERRIÈRE TRAJEO</p><h2>Une équipe qui fait avancer le projet.</h2></div><p>Une initiative indépendante, portée depuis Mons et pensée pour tous les voyageurs en Belgique.</p></div>
+  <div class="team-grid"><article class="team-card"><div class="team-avatar avatar-blue">T</div><div><p class="team-role">CEO</p><h3>Trajeo de TransportLive</h3><p>Direction du projet Trajeo.</p></div></article><article class="team-card"><div class="team-avatar avatar-lime">↗</div><div><p class="team-role">GEO</p><h3>Trajeo de TransportLive</h3><p>Équipe et développement du projet.</p></div></article></div>
 </section>
-<section>
-  <h2>Où en est le projet</h2>
-  <div class="states">{{features available}}{{features closed}}{{features preparing}}</div>
-  <p class="more"><a href="{{link project}}">Le projet et sa feuille de route</a></p>
-  <p class="more"><a href="{{link join}}">Aider le projet, ou demander un accès</a></p>
-</section>
+<section class="roadmap-section"><div class="section-heading"><div><p class="eyebrow">LE PROJET, ÉTAPE PAR ÉTAPE</p><h2>Déjà en route. Encore à construire.</h2></div><a class="text-link" href="{{link project}}">Voir la feuille de route <span aria-hidden="true">→</span></a></div><div class="states">{{features available}}{{features closed}}{{features preparing}}</div></section>
