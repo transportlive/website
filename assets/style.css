@@ -301,7 +301,7 @@ footer p a { display: inline-block; padding: .45rem 0; }
 .page-home .story-section { grid-template-columns: minmax(0, .9fr) minmax(15rem, 1.1fr); align-items: center; }
 .page-home .story-section .journey { justify-self: center; width: min(100%, 24rem); padding: 1rem; border-radius: 1.5rem; background: #e9efed; }
 .page-home .story-section .journey img { max-width: 100%; border: 0; border-radius: 1rem; }
-.eyebrow { color: #62726e; font-size: .78rem; font-weight: 700; letter-spacing: .12em; }
+.eyebrow { color: #53625e; font-size: .78rem; font-weight: 700; letter-spacing: .12em; }
 .page-home section .text > .eyebrow + h2 { margin-top: .75rem; }
 .page-home section .text > h2 { max-width: 14ch; font-size: clamp(2.5rem, 1.7rem + 3vw, 4.7rem); letter-spacing: -.025em; }
 .page-home .text > p:not(.eyebrow) { max-width: 38rem; }
