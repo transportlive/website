@@ -34,7 +34,7 @@ jobs:
       # Must fail: the law wants to know who publishes the site.
       - run: |
           cp site.config.json "$RUNNER_TEMP/"
-          node -e 'const fs = require("node:fs"); const c = JSON.parse(fs.readFileSync("site.config.json")); c.publisher.street = ""; fs.writeFileSync("site.config.json", JSON.stringify(c))'
+          node -e 'const fs = require("node:fs"); const c = JSON.parse(fs.readFileSync("site.config.json")); c.publisher.responsible = ""; fs.writeFileSync("site.config.json", JSON.stringify(c))'
           ! npm run build
           mv "$RUNNER_TEMP/site.config.json" .
       # A preview: it also builds while a field is still empty.

@@ -29,10 +29,9 @@ Tout se règle dans `site.config.json`. `npm run build`, la version publique, **
 
 | Champ | Rôle |
 |---|---|
-| `publisher.responsible` | **Obligatoire, vide.** La personne ou l'entité qui répond du site |
-| `publisher.street` | **Obligatoire, vide.** Rue et numéro |
-| `codeLicense` | **Obligatoire, vide.** Le nom de la licence, ou `unpublished` si le code n'est pas publié |
-| `publisher.companyNumber`, `vatNumber` | Facultatifs. Vides, la ligne n'apparaît pas |
+| `publisher.responsible` | **Obligatoire.** La personne ou l'entité qui répond du site |
+| `codeLicense` | **Obligatoire.** Le nom de la licence, ou `unpublished` si le code n'est pas publié |
+| `publisher.street`, `companyNumber`, `vatNumber` | Facultatifs. Vides, la ligne n'apparaît pas |
 | `providersConfirmed` | `false` : la page vie privée dit que OVH et Infomaniak sont « à confirmer ». Passez à `true` une fois les contrats en place |
 | `repositoryUrl` | Facultatif. L'adresse publique du code |
 | `contributionsOpen` | `false` : la page « Participer » donne l'adresse e-mail. `true` : elle montre le formulaire. Voir plus bas |
@@ -130,4 +129,4 @@ Après la mise en ligne, déclarez le site et `sitemap.xml` dans Google Search C
 
 ## Droits
 
-La licence du code n'est pas décidée. Données : LETEC, STIB-MIVB, De Lijn et SNCB-NMBS, open data, CC BY 4.0, modifiées. Fond de carte des captures : OpenFreeMap, © OpenMapTiles, © OpenStreetMap. Pas de logo de transporteur.
+Code : [AGPL-3.0](LICENSE). Elle ne couvre ni le nom Trajeo, ni l'abeille, ni les données, ni les caractères. Données : LETEC, STIB-MIVB, De Lijn et SNCB-NMBS, open data, CC BY 4.0, modifiées. Fond de carte des captures : OpenFreeMap, © OpenMapTiles, © OpenStreetMap. Pas de logo de transporteur.

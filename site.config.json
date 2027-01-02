@@ -12,7 +12,7 @@
   "robotsTraining": "refuse",
   "publisher": {
     "name": "Trajeo",
-    "responsible": "",
+    "responsible": "TransportLive",
     "street": "",
     "city": "7000 Mons, Hainaut, Belgique",
     "email": "contact@trajeo.be",
@@ -21,7 +21,7 @@
     "hosting": "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France",
     "mail": "Infomaniak Network SA, rue Eugène Marziano 25, 1227 Les Acacias (Genève), Suisse"
   },
-  "codeLicense": "",
-  "repositoryUrl": "",
+  "codeLicense": "AGPL-3.0",
+  "repositoryUrl": "https://github.com/transportlive",
   "providersConfirmed": false
 }
