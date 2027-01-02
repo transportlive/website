@@ -66,7 +66,8 @@ export function createBlocks({ config, features, carriers, texts, assets, pages 
   }
 
   function publisherList(t) {
-    const fields = Object.keys(t.fields).filter((field) => !['companyNumber', 'vatNumber'].includes(field) || publisher[field]);
+    // What the owner may leave out: without a value, the line does not appear.
+    const fields = Object.keys(t.fields).filter((field) => !['street', 'companyNumber', 'vatNumber'].includes(field) || publisher[field]);
     return `<dl class="facts">${fields.map((field) => `<dt>${t.fields[field]}</dt><dd>${valueOf(field, t)}</dd>`).join('')}</dl>`;
   }
 

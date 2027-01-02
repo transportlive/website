@@ -11,7 +11,7 @@ export const PAGES = ['home', ...MAIN_PAGES, 'join', 'contact', 'privacy', 'lega
 /** Where the server of the app sends the browser after a form: closed to robots and in no list. */
 export const RESULTS = ['sent', 'not-sent'];
 
-const REQUIRED = ['name', 'responsible', 'street', 'city', 'email', 'hosting', 'mail'];
+const REQUIRED = ['name', 'responsible', 'city', 'email', 'hosting', 'mail'];
 const DAY = 86_400_000;
 const STATES = ['available', 'closed', 'preparing'];
 
