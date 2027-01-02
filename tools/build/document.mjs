@@ -43,7 +43,7 @@ export function createDocument({ config, texts, assets, pages, style, isProducti
     if (page.id === 'home' && config.appStatus === 'open') {
       graph.push({
         '@type': 'WebApplication', '@id': `${config.appUrl}/#app`, name: config.appName, url: `${config.appUrl}/`, applicationCategory: 'TravelApplication',
-        operatingSystem: 'Web', inLanguage: 'fr', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, publisher: { '@id': organizationId },
+        operatingSystem: 'Web', inLanguage: LANGUAGES, isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, publisher: { '@id': organizationId },
       });
     }
     if (page !== home) {
