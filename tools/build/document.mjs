@@ -26,6 +26,8 @@ export function createDocument({ config, texts, assets, pages, style, isProducti
     const organization = {
       '@type': 'Organization', '@id': organizationId, name: publisher.name, url: `${siteUrl}/`,
       logo: absolute(assets.address('brand/icon-512.png')), email: publisher.email,
+      description: 'Projet belge indépendant de mobilité : Trajeo réunit les transports en commun de Belgique sur une carte en temps réel.',
+      areaServed: { '@type': 'Country', name: 'Belgique' },
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: publisher.email, availableLanguage: 'fr' },
     };
     const site = { '@type': 'WebSite', '@id': siteId, url: `${siteUrl}/`, name: config.siteName, inLanguage: LANGUAGES, publisher: { '@id': organizationId } };
